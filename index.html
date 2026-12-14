@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="디자인 포트폴리오와 프로젝트 상세">
+  <title>Hong Jian Portfolio</title>
+  <link rel="stylesheet" href="./styles.css?v=22">
+  <script defer src="./content.js"></script>
+  <script defer src="./portfolio.js?v=17"></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <div class="site">
+    <header class="site-header">
+      <a class="site-name" href="./index.html" data-owner data-route>Hong Jian</a>
+      <span class="site-project-title" hidden></span>
+      <span class="site-description accent" lang="en">PORTFOLIO</span>
+    </header>
+    <nav class="site-nav" aria-label="주 메뉴">
+      <div class="site-nav-pages">
+        <a href="?page=about" data-page-link="about" data-route lang="en">About</a>
+        <a href="?page=works" data-page-link="works" data-route lang="en">Works</a>
+      </div>
+      <div class="site-nav-contact" aria-label="연락처">
+        <button type="button" class="nav-email" data-contact lang="en">Email</button>
+        <span class="nav-placeholder" lang="en">Instagram</span>
+        <span class="nav-placeholder" lang="en">Discord</span>
+      </div>
+    </nav>
+    <div class="site-content">
+      <main id="main" tabindex="-1">
+        <noscript><p>프로젝트를 보려면 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
+      </main>
+      <footer class="site-footer" id="contact">
+        <a class="detail-footer-works" href="?page=works" data-route hidden><span aria-hidden="true">←</span> 작업 목록 가기</a>
+        <a class="back-to-top" href="#top">맨 위로 <span aria-hidden="true">↑</span></a>
+      </footer>
+    </div>
+  </div>
+  <dialog class="contact-dialog" aria-labelledby="contact-title">
+    <div class="contact-heading">
+      <h2 id="contact-title" lang="en">Email</h2>
+      <button type="button" class="contact-close">닫기</button>
+    </div>
+    <div class="contact-address-row">
+      <span id="email"></span>
+      <button type="button" class="copy-email">주소 복사</button>
+    </div>
+    <p class="contact-status" role="status"></p>
+    <form class="contact-form">
+      <label>내 이메일 주소
+        <input name="reply" type="email" autocomplete="email" required>
+      </label>
+      <label>내용
+        <textarea name="message" rows="5" required></textarea>
+      </label>
+      <p>메일 앱에서 초안을 열면 내용을 확인하고 보낼 수 있어요.</p>
+      <button type="submit">메일 앱에서 열기</button>
+    </form>
+  </dialog>
+</body>
+</html>
