@@ -55,5 +55,6 @@
 |---|---|---|
 | 2026-12-11 | 핵심 사용자 흐름의 마지막 단계를 `연락 채널 선택 → 연락 시작`으로 정의 | 방문자가 이메일·Instagram·Discord 중 원하는 채널을 선택하는 것이 목적이기 때문 |
 | 2026-12-14 | 비공개 GitHub 저장소에 첫 커밋을 올리고, 현재 포트폴리오를 링크가 있으면 로그인 없이 열람할 수 있도록 Sites에 배포 | 코드와 작업 문서의 접근은 제한하면서 팀원이 브라우저에서 현재 화면을 확인할 수 있도록 하기 위해 |
+| 2026-12-14 | GitHub 저장소를 공개하고 GitHub Pages를 단일 공유 주소로 지정. 기존 Sites 링크의 공개 접근을 종료하고 `main` 푸시 기준 자동 배포 적용 | 팀원이 같은 주소에서 최신 버전을 보고 별도 재배포 작업을 줄이기 위해 |
 
-[GitHub 저장소](https://github.com/jjaani2024/Portfoliov1) · [팀 공유용 포트폴리오](https://hong-jian-portfolio-v1.workspace-478582.chatgpt.site)
+[GitHub 저장소](https://github.com/jjaani2024/Portfoliov1) · [팀 공유용 포트폴리오](https://jjaani2024.github.io/Portfoliov1/)
