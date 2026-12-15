@@ -1,3 +1,4 @@
+const {element, link, picture} = DesignUI;
 const { owner, projects, featured } = portfolioContent;
 const main = document.querySelector("#main");
 const headerTitle = document.querySelector(".site-project-title");
@@ -12,19 +13,6 @@ const detailSections = [
   { id: "approach", title: "접근" },
   { id: "result", title: "결과" },
 ];
-
-function element(tag, className, ...children) {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  node.append(...children);
-  return node;
-}
-
-function link(href, className, ...children) {
-  const node = element("a", className, ...children);
-  node.href = href;
-  return node;
-}
 
 function routeLink(href, className, ...children) {
   const node = link(href, className, ...children);
@@ -70,23 +58,6 @@ function readRoute(url = new URL(location.href)) {
   }
   if (requestedPage === "about") return { page: "about" };
   return { page: "home" };
-}
-
-function picture(image, label, className, { eager = false, placeholder = element("span", "media-label", label) } = {}) {
-  const frame = element("div", "media " + className);
-  if (!image?.src) {
-    frame.append(placeholder);
-    return frame;
-  }
-
-  const img = document.createElement("img");
-  img.alt = image.alt || label;
-  img.decoding = "async";
-  img.loading = eager ? "eager" : "lazy";
-  img.addEventListener("error", () => img.replaceWith(placeholder), { once: true });
-  img.src = image.src;
-  frame.append(img);
-  return frame;
 }
 
 function projectLink(project, className, preview, ...children) {
@@ -516,36 +487,6 @@ function openRoute(url, state, returnScroll, sourceControl) {
   updateIndicator();
 }
 
-const ownerLink = document.querySelector("[data-owner]");
-ownerLink.textContent = owner.name || "[이름]";
-ownerLink.href = homePath;
-document.querySelector(".nav-email").hidden = !owner.email;
-if (owner.updated) {
-  document.querySelector(".site-nav").append(element("p", "site-updated", "Updated. " + owner.updated));
-}
-
-const dialog = document.querySelector(".contact-dialog");
-const contactStatus = dialog.querySelector(".contact-status");
-const contactAddress = dialog.querySelector("#email");
-contactAddress.textContent = owner.email || "";
-dialog.querySelector(".contact-close").addEventListener("click", () => dialog.close());
-dialog.querySelector(".copy-email").addEventListener("click", async () => {
-  try {
-    await navigator.clipboard.writeText(owner.email);
-    contactStatus.textContent = "이메일 주소를 복사했어요.";
-  } catch {
-    const selection = window.getSelection();
-    selection.selectAllChildren(contactAddress);
-    contactStatus.textContent = "선택된 주소를 직접 복사할 수 있어요.";
-  }
-});
-dialog.querySelector(".contact-form").addEventListener("submit", event => {
-  event.preventDefault();
-  const data = new FormData(event.currentTarget);
-  const subject = encodeURIComponent("포트폴리오 문의");
-  const body = encodeURIComponent(data.get("message").trim() + "\n\n답장 받을 이메일: " + data.get("reply").trim());
-  window.location.href = "mailto:" + owner.email + "?subject=" + subject + "&body=" + body;
-});
 
 render();
 if (location.hash) requestAnimationFrame(() => {
@@ -577,12 +518,6 @@ document.addEventListener("click", async event => {
       return;
     }
     if (!panel.hidden && !panel.contains(event.target)) setWorkFiltersOpen(false);
-  }
-
-  if (event.target.closest("[data-contact]") && owner.email) {
-    contactStatus.textContent = "";
-    dialog.showModal();
-    return;
   }
 
   if (event.target.closest("[data-section-link]")) {
@@ -639,4 +574,3 @@ window.addEventListener("popstate", () => {
   if (renderedQuery !== location.search) render();
   requestAnimationFrame(updateIndicator);
 });
-

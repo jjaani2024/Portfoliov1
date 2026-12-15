@@ -1,0 +1,17 @@
+.type-title, .detail-title h1 { font-size:var(--detail-type-title); }
+.type-lead, .detail-overview-copy .lead { font-size:var(--detail-type-lead); font-weight:500; color:var(--color-text-primary); }
+.type-label, .detail-fields { color:var(--color-text-secondary); font:300 var(--detail-type-label)/1.6 var(--font-body); letter-spacing:.01em; }
+.type-story :is(.type-label,.type-caption,.type-sub), .detail-body h3 { max-width:var(--layout-text-width); }
+.type-number { font:400 14px/1.6 var(--font-display-stack, var(--font-accent)); color:var(--color-text-secondary); }
+.type-meta, .project-facts .label { font:400 var(--detail-type-meta)/1.6 var(--font-display-stack, var(--font-accent)); color:var(--color-text-secondary); }
+.type-story .type-value, .project-facts dd { font:400 var(--detail-type-value)/1.6 var(--font-body); color:var(--color-text-secondary); }
+.type-caption { font-size:var(--detail-type-caption); color:var(--color-text-secondary); }
+.type-section, .detail-section h2 { font-size:var(--detail-type-section); font-weight:700; }
+.type-sub, .detail-section h3 { font-size:var(--detail-type-sub); }
+.type-story .type-body, .detail-body :is(.project-copy,.image-copy) p {
+  color:var(--color-text-primary);
+  word-break:var(--detail-body-break);
+  overflow-wrap:anywhere;
+}
+.type-statement { font:900 var(--detail-type-statement)/1.2 var(--font-heading); }
+.type-category { font-size:var(--detail-type-meta); }

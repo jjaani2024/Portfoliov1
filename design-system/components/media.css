@@ -1,0 +1,24 @@
+.media {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  min-width: 0;
+  overflow: hidden;
+  aspect-ratio: var(--ratio-thumbnail);
+  border-radius: var(--radius-none);
+  background-color: var(--color-bg-subtle);
+}
+
+.media:has(> .media-label) {
+  box-shadow: inset 0 0 0 var(--border-width) var(--color-border-default);
+}
+
+.media-label {
+  padding: var(--space-2);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-caption);
+  line-height: 1.4;
+  text-align: center;
+}
+
+.media img { width: 100%; height: 100%; display: block; object-fit: contain; }

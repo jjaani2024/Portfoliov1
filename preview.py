@@ -1,19 +1,37 @@
 """Serve the portfolio locally and reload the browser after a source file is saved."""
 
 import argparse
+import re
 from hashlib import sha256
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 
 ROOT = Path(__file__).resolve().parent
-SOURCE_FILES = ("index.html", "styles.css", "content.js", "portfolio.js")
+SOURCE_FILES = ("index.html", "styles.css", "content.js", "site-shell.js", "portfolio.js")
+PLAYGROUND_PAGES = {"layout", "ratio", "type", "background", "responsive", "sample"}
+
+
+def playground_html(page):
+    # 로컬 도구만 포트폴리오와 같은 HTML 틀에 별도 진입점을 사용한다.
+    return re.sub(
+        r'<script defer src="\./portfolio\.js(?:\?[^"]*)?"></script>',
+        '<link rel="stylesheet" href="./playground/playground.css">\n'
+        '  <script type="module" src="./playground/index.js"></script>',
+        page, count=1,
+    )
+
+
 RELOAD_ENDPOINT = "/__preview_revision"
 
 
 def revision():
     versions = []
-    for name in SOURCE_FILES:
+    files = list(SOURCE_FILES)
+    for folder in ("design-system", "playground"):
+        files.extend(sorted(str(p.relative_to(ROOT)) for p in (ROOT / folder).rglob("*")
+                            if p.suffix in {".css", ".js"}))
+    for name in files:
         try:
             info = (ROOT / name).stat()
             versions.append((name, info.st_mtime_ns, info.st_size, info.st_ino))
@@ -47,7 +65,14 @@ def reload_script(initial_revision):
 """
 
 
+class PreviewServer(ThreadingHTTPServer):
+    # 반응형 비교 시 여러 프레임이 모듈과 폰트를 동시에 요청한다.
+    request_queue_size = 64
+
+
 class PreviewHandler(SimpleHTTPRequestHandler):
+    protocol_version = "HTTP/1.1"
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(ROOT), **kwargs)
 
@@ -82,6 +107,9 @@ class PreviewHandler(SimpleHTTPRequestHandler):
         except FileNotFoundError:
             self.send_error(404, "index.html was not found")
         else:
+            query = parse_qs(urlsplit(self.path).query)
+            if query.get("page", [""])[0] in PLAYGROUND_PAGES:
+                page = playground_html(page)
             script = reload_script(current)
             page = page.replace("</body>", script + "</body>", 1) if "</body>" in page else page + script
             self.send_preview(page, "text/html")
@@ -101,7 +129,7 @@ if __name__ == "__main__":
     parser.add_argument("--port", type=int, default=4173)
     args = parser.parse_args()
 
-    with ThreadingHTTPServer(("127.0.0.1", args.port), PreviewHandler) as server:
+    with PreviewServer(("127.0.0.1", args.port), PreviewHandler) as server:
         print(f"Live preview: http://127.0.0.1:{server.server_port}/", flush=True)
         try:
             server.serve_forever()

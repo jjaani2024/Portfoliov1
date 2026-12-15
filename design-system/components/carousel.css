@@ -1,0 +1,54 @@
+.device-series { position:relative; min-width:0; }
+.series-nav { display:none; }
+.device-series .series-track {
+  display:var(--series-view,grid);
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  scrollbar-width:none;
+  overscroll-behavior-x:contain;
+  user-select:none;
+}
+.device-series .series-track[tabindex="0"] { cursor:grab; }
+.device-series .series-track > * {
+  flex:0 0 100%;
+  scroll-snap-align:start;
+  scroll-snap-stop:always;
+}
+.device-series .series-nav {
+  display:var(--series-view,none);
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  align-items:center;
+  justify-content:space-between;
+}
+.series-nav span {
+  position:absolute;
+  width:1px;
+  height:1px;
+  overflow:hidden;
+  clip-path:inset(50%);
+}
+.series-nav button {
+  touch-action:pan-y pinch-zoom;
+  pointer-events:auto;
+  display:grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  border:0;
+  background:none;
+  color:white;
+  cursor:pointer;
+}
+.series-nav button::before {
+  content:"";
+  width:14px;
+  height:14px;
+  border:solid currentColor;
+  border-width:0 2px 2px 0;
+  transform:rotate(-45deg);
+  filter:drop-shadow(0 1px 2px rgb(0 0 0 / .65));
+}
+.series-nav .series-prev::before { transform:rotate(135deg); }
+.device-series .series-copy[hidden] { display:none; }
