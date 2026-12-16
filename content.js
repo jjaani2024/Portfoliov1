@@ -40,6 +40,37 @@ const portfolioContent = {
     },
     {
       id: "terra-brew",
+      // 상세 화면에서만 사용하는 가상 프로젝트 예시. 목록 필터와 분리한다.
+      story: {
+        field: "BRANDING",
+        title: "테라 브루 Terra Brew",
+        lead: "카카오 껍질을 우려 만든 스파클링 티",
+        label: "Brand Identity　·　Package Design　·　가상 프로젝트",
+        info: [
+          { label: "Timeline", value: "2026. 03 – 04" },
+          { label: "Role", value: "Brand Designer" },
+          { label: "Tools", value: "Figma, Illustrator, Photoshop", tabletValue: "Figma\nIllustrator\nPhotoshop" },
+          { label: "Collaborators", value: "개인 작업" },
+        ],
+        keyVisual: { caption: "Fig. 01　과일과 얼음 사이로 비치는 차의 색" },
+        sections: [{
+          id: "concept", menu: "콘셉트", number: "01　/　CONCEPT", title: "카카오를 차갑게 마신다면",
+          blocks: [
+            { type: "text", heading: "색이 먼저 전하는 맛",
+              text: "멀리서 보면 네 잔은 하나의 노란 풍경처럼 보인다. 한 걸음 다가서면 붉은 과육과 초록 잎, 얇게 저민 레몬 껍질이 보인다. 각 잔의 색이 서로 다른 맛을 먼저 이야기하도록, 나란히 놓았을 때의 순서까지 바꿔 보았다." },
+            { type: "text", text: "투명한 유리잔은 배경의 색을 그대로 받아들인다. 잔의 가장자리를 따라 맺힌 빛과 각진 얼음 사이를 지나며 굴절되는 색을 가까이에서 관찰했다." },
+            { type: "image", span: 6, height: "short", caption: "Fig. 02　빛을 담는 유리" },
+            { type: "grid", split: "3:3", height: "short", caption: "Fig. 03–06　유리잔과 과일의 디테일",
+              images: [
+                { src: "./assets/terra-1.png", alt: "유리잔 옆에 세운 라임 단면" },
+                { src: "./assets/terra-2.png", alt: "붉은 음료와 블루베리를 넣은 음료" },
+                { src: "./assets/terra-3.png", alt: "라임과 수박 조각" },
+                { src: "./assets/terra-4.png", alt: "유리잔 아래 놓인 포도와 라임" },
+              ] },
+            { type: "statement", text: "A little fizz, a slow finish." },
+          ],
+        }],
+      },
       title: "테라 브루",
       summary: "업사이클링 카카오 껍질 스파클링 티",
       detailSummary: "초콜릿 제조 과정에서 발생하는 카카오 허스크(껍질)를 로스팅해 추출한 논알코올 스파클링 티 브랜드의 론칭 프로젝트입니다. (가상으로 만든 프로젝트입니다)",

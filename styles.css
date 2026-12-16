@@ -651,3 +651,30 @@ main:focus, main h1[tabindex="-1"]:focus { outline:none; }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
+
+/* 공통 블록 상세는 왼쪽 메뉴를 제외한 본문 전체를 쓴다. */
+.site:has(.story-layout) .site-description { display:none; }
+.site:has(.story-layout) .site-header { grid-template-columns:auto minmax(0,1fr); }
+.site:has(.story-layout) .site-project-title {
+  color:var(--color-text-secondary);
+  font:400 var(--detail-type-meta)/1.6 var(--font-body);
+  letter-spacing:.01em;
+  max-width:100%;
+}
+.story-layout { grid-template-columns:minmax(0,1fr); padding-top:var(--space-4); }
+.story-layout .detail-section-menu { grid-template-columns:repeat(auto-fit,minmax(6rem,1fr)); }
+@media (min-width:744px) {
+  .site:has(.story-layout) .site-header {
+    grid-template-columns:repeat(var(--grid-columns), minmax(0,1fr));
+    column-gap:var(--grid-gutter);
+  }
+  .site:has(.story-layout) .site-name { grid-column:span 2; }
+  .site:has(.story-layout) .site-project-title { grid-column:3/-1; }
+}
+@media (min-width:1280px) {
+  .story-layout .detail-indicator {
+    position:fixed;
+    inset:auto auto var(--space-6) max(var(--grid-margin), calc((100% - var(--layout-max-width)) / 2 + var(--grid-margin)));
+    max-width:12rem;
+  }
+}

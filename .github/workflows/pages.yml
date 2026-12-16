@@ -28,7 +28,8 @@ jobs:
           mkdir "$site"
           files=(
             index.html styles.css content.js site-shell.js portfolio.js
-            assets/kino-log-hover.jpg
+            assets/kino-log-hover.jpg assets/terra-{1..4}.png
+            design-system/components/{story.css,blocks.css,blocks.js,carousel.css,carousel.js}
             design-system/index.css
             design-system/foundations/{tokens,base}.css
             design-system/themes/portfolio.css

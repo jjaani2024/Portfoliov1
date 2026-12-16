@@ -1,0 +1,47 @@
+.project-story { padding-bottom:var(--detail-bottom); }
+.project-story .type-facts { grid-template-columns:repeat(min(var(--facts), 4), minmax(0,1fr)); }
+.project-story .type-facts > div { min-width:0; overflow-wrap:anywhere; }
+.project-story .fact-tablet { display:none; }
+.project-story .story-copy + .story-copy {
+  margin-top:calc(var(--detail-gap-text) - var(--detail-gap-body));
+}
+.project-story .type-statement { text-wrap:balance; overflow-wrap:anywhere; }
+.project-story .type-lead, .project-story .type-sub { word-break:keep-all; }
+.project-story .story-media + .story-media {
+  margin-top:calc(var(--detail-gap-block) - var(--detail-gap-body));
+}
+.story-media { container-type:inline-size; min-width:0; }
+.story-track {
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:var(--detail-gap-gutter);
+  min-width:0;
+}
+.story-shot {
+  grid-column:span var(--span);
+  aspect-ratio:auto;
+  height:calc((100cqw - var(--detail-gap-gutter)) / 2);
+}
+.story-media[data-height="short"] .story-shot {
+  height:calc((100cqw - 2 * var(--detail-gap-gutter)) / 3);
+}
+.story-shot img { object-fit:cover; }
+.story-media[data-carousel] { --series-view:flex; }
+.story-media .series-track[tabindex="0"] .story-shot { height:auto; aspect-ratio:3/2; }
+@media (width < 1280px) {
+  .story-media[data-single] .story-shot { grid-column:1/-1; height:auto; aspect-ratio:2/1; }
+}
+@media (744px <= width < 1280px) {
+  .project-story .fact-default { display:none; }
+  .project-story .fact-tablet { display:block; white-space:pre-line; }
+  .story-media[data-tablet="carousel"] { --series-view:flex; }
+  .story-media[data-tablet="grid"] .story-shot { grid-column:span 3; }
+}
+@media (width < 1024px) {
+  .project-story .type-facts { grid-template-columns:repeat(min(var(--facts), 2), minmax(0,1fr)); }
+}
+@media (width < 744px) {
+  .story-media[data-mobile="carousel"] { --series-view:flex; }
+  .story-media[data-mobile] .story-shot { grid-column:1/-1; height:auto; aspect-ratio:3/2; }
+  .story-media[data-single][data-height="short"] .story-shot { aspect-ratio:4/3; }
+}

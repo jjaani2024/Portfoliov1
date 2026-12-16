@@ -1,5 +1,4 @@
 import {sampleStory} from "../story.js";
-import {addSeriesControls} from "../../design-system/components/carousel.js";
 const {element} = DesignUI;
 
 export function responsiveStory() {

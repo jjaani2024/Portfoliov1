@@ -1,5 +1,5 @@
 // track의 직계 자식이 슬라이드다. --series-view: flex인 구간에서만 순환한다.
-export function addSeriesControls(track, index = 0) {
+function addSeriesControls(track, index = 0) {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   function element(tag, className, ...children) {
     const node = document.createElement(tag);
@@ -45,7 +45,7 @@ export function addSeriesControls(track, index = 0) {
   let moving = false;
   let pending = 0;
   let timer;
-  const step = () => track.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap);
+  const step = () => track.getBoundingClientRect().width + (parseFloat(getComputedStyle(track).columnGap) || 0);
   function announce() {
     const label = twoDigits(selected + 1) + " / " + twoDigits(count);
     if (status.textContent !== label) status.textContent = label;
@@ -61,7 +61,8 @@ export function addSeriesControls(track, index = 0) {
     announce();
   }
   function settle() {
-    if (!active) return;
+    // 그리드로 전환될 때 위치가 0으로 초기화돼도 마지막 사진으로 처리하지 않는다.
+    if (!active || !controls.offsetHeight) return;
     clearTimeout(timer);
     const distance = step();
     const slot = Math.round(track.scrollLeft / distance);

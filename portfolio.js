@@ -287,12 +287,9 @@ function detailOverview(project, heading) {
   return element("div", "detail-intro", title, metadata, summary);
 }
 
-function details(project, origin) {
+function legacyBody(project) {
   const blocks = detailContent(project);
   const body = element("article", "detail-body");
-  const panel = element("aside", "detail-indicator");
-  const menu = element("nav", "detail-section-menu");
-  menu.setAttribute("aria-label", "프로젝트 목차");
   const overviewCover = blocks.get("overview").find(block => block.layout === "이미지 한 장" && block.cover);
   for (const { id, title } of detailSections) {
     const sectionId = "detail-" + id;
@@ -316,6 +313,21 @@ function details(project, origin) {
     }
     if (id !== "overview" && !items.length) section.append(element("p", "project-summary", "[내용 필요]"));
     body.append(section);
+  }
+  return body;
+}
+
+function details(project, origin) {
+  const { story } = project;
+  const body = story ? projectStory(story, project.cover) : legacyBody(project);
+  const navigation = story
+    ? [detailSections[0], ...story.sections.map(({ id, menu, title }) => ({ id, title: menu || title }))]
+    : detailSections;
+  const panel = element("aside", "detail-indicator");
+  const menu = element("nav", "detail-section-menu");
+  menu.setAttribute("aria-label", "프로젝트 목차");
+  for (const { id, title } of navigation) {
+    const sectionId = "detail-" + id;
     const entry = link("#" + sectionId, "", title);
     entry.dataset.sectionLink = sectionId;
     menu.append(entry);
@@ -337,7 +349,7 @@ function details(project, origin) {
   if (fromAllWorks) all.dataset.returnToOrigin = "";
   returns.append(all);
   panel.append(menu, returns);
-  return [element("div", "detail-layout", panel, body)];
+  return [element("div", story ? "detail-layout story-layout" : "detail-layout", panel, body)];
 }
 
 let detailAnchor;
@@ -385,7 +397,9 @@ function render() {
   const route = readRoute();
   const project = route.page === "detail" ? projects.find(entry => entry.id === route.id) : null;
   const siteTitle = (owner.name || "[이름]") + " Portfolio";
-  headerTitle.textContent = project?.title || "";
+  headerTitle.textContent = project?.story
+    ? project.story.field + " / " + project.story.title
+    : project?.title || "";
   headerTitle.hidden = !project;
   footerWorks.hidden = !project;
   main.dataset.page = route.page;
