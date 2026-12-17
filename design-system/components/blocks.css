@@ -45,3 +45,9 @@
   .story-media[data-mobile] .story-shot { grid-column:1/-1; height:auto; aspect-ratio:3/2; }
   .story-media[data-single][data-height="short"] .story-shot { aspect-ratio:4/3; }
 }
+
+/* 글자가 있는 3:2 보드는 원본의 상하단을 모두 표시한다. */
+.story-media[data-single][data-ratio="3:2"] .story-shot {
+  height:auto;
+  aspect-ratio:3/2;
+}

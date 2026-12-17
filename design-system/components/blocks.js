@@ -16,6 +16,7 @@ function projectStory(story, cover) {
     const spans = { "4:2": [4, 2], "3:3": [3, 3], "2:2:2": [2, 2, 2] };
     const split = spans[block.split] || [3, 3];
     if (!gallery) figure.dataset.single = "";
+    if (!gallery && block.ratio === "3:2") figure.dataset.ratio = block.ratio;
     images.forEach((image, i) => {
       const shot = picture(image, "프로젝트 이미지", "story-shot", { eager: hero });
       const span = gallery ? split[i % split.length] : block.span;

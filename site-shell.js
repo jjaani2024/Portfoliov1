@@ -1,10 +1,13 @@
 // 포트폴리오와 로컬 미리보기가 함께 쓰는 헤더와 연락처.
 (() => {
+  if (typeof portfolioContent === "undefined" || !portfolioContent?.owner) return;
   const { owner } = portfolioContent;
+  const email = document.querySelector(".nav-email");
+  if (owner.email) email.href = "mailto:" + owner.email;
   const ownerLink = document.querySelector("[data-owner]");
   ownerLink.textContent = owner.name || "[이름]";
   ownerLink.href = window.location.pathname;
-  document.querySelector(".nav-email").hidden = !owner.email;
+  email.hidden = !owner.email;
   if (owner.updated) {
     document.querySelector(".site-nav").append(DesignUI.element("p", "site-updated", "Updated. " + owner.updated));
   }
@@ -24,15 +27,23 @@
       contactStatus.textContent = "선택된 주소를 직접 복사할 수 있어요.";
     }
   });
+  const message = dialog.querySelector("textarea");
+  message.addEventListener("input", () => message.setCustomValidity(""));
   dialog.querySelector(".contact-form").addEventListener("submit", event => {
     event.preventDefault();
+    if (!message.value.trim()) {
+      message.setCustomValidity("공백 외에 문의 내용을 입력해 주세요.");
+      message.reportValidity();
+      return;
+    }
     const data = new FormData(event.currentTarget);
     const subject = encodeURIComponent("포트폴리오 문의");
     const body = encodeURIComponent(data.get("message").trim() + "\n\n답장 받을 이메일: " + data.get("reply").trim());
     window.location.href = "mailto:" + owner.email + "?subject=" + subject + "&body=" + body;
   });
   document.addEventListener("click", event => {
-    if (event.target.closest("[data-contact]") && owner.email) {
+    if (event.target.closest("[data-contact]") && owner.email && dialog.showModal) {
+      event.preventDefault();
       contactStatus.textContent = "";
       dialog.showModal();
     }

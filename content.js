@@ -1,5 +1,6 @@
 // 사이트 소개와 프로젝트를 이 파일에서 관리합니다. 작성 예시는 README.md를 참고하세요.
 const portfolioContent = {
+  workFields: ["Branding", "Digital", "Graphic", "Editorial"],
   owner: {
     name: "Hong Jian", // 헤더 왼쪽과 브라우저 탭에 표시할 이름
     headline: "안녕하세요. BX 디자이너 홍지안입니다.",// 홈에서 가장 크게 보이는 소개 문장
@@ -18,7 +19,7 @@ const portfolioContent = {
   featured: "featured-project", // 홈에서 크게 보여줄 프로젝트의 id를 그대로 입력
   // 새 작업은 프로젝트 항목 하나를 복사해 추가합니다. 나머지 작업은 이 배열 순서대로 표시됩니다.
   projects: [
-    // field에 전체 분야를 적습니다. 앞의 두 분야만 카드와 Works 필터에 표시됩니다.
+    // fields는 1차 분야 목록이며 첫 항목이 대표 분야입니다. services는 카드와 소개에 표시할 세부 작업입니다.
     // 기간(period), 역할(role), 도구(tools), 협업자(collaborators)는 실제 정보가 있을 때 입력합니다.
     // Works 화면과 배지 배치를 확인하기 위한 가상 프로젝트입니다.
     {
@@ -26,7 +27,8 @@ const portfolioContent = {
       title: "KINO-LOG 키노로그",
       summary: "독립 영화 큐레이션 및 감상 기록 플랫폼",
       detailSummary: "독립영화 개봉관 상영 스케줄 확인, GV(관객과의 대화) 기록, 씬 단위 감상 메모를 한곳에서 관리하는 시네필(Cinephile)용 모바일 앱·웹 플랫폼 콘셉트입니다. (가상으로 만든 프로젝트입니다)",
-      field: ["UXUI", "프로덕트"],
+      fields: ["Digital"],
+      services: ["UXUI", "프로덕트"],
       cover: {
         src: "./가상 프로젝트 이미지 1.png",
         alt: "어두운 영화관 중앙 통로 양옆으로 늘어선 붉은 좌석",
@@ -42,10 +44,9 @@ const portfolioContent = {
       id: "terra-brew",
       // 상세 화면에서만 사용하는 가상 프로젝트 예시. 목록 필터와 분리한다.
       story: {
-        field: "BRANDING",
         title: "테라 브루 Terra Brew",
         lead: "카카오 껍질을 우려 만든 스파클링 티",
-        label: "Brand Identity　·　Package Design　·　가상 프로젝트",
+        note: "가상 프로젝트",
         info: [
           { label: "Timeline", value: "2026. 03 – 04" },
           { label: "Role", value: "Brand Designer" },
@@ -74,7 +75,8 @@ const portfolioContent = {
       title: "테라 브루",
       summary: "업사이클링 카카오 껍질 스파클링 티",
       detailSummary: "초콜릿 제조 과정에서 발생하는 카카오 허스크(껍질)를 로스팅해 추출한 논알코올 스파클링 티 브랜드의 론칭 프로젝트입니다. (가상으로 만든 프로젝트입니다)",
-      field: ["BX", "패키지 디자인"],
+      fields: ["Branding"],
+      services: ["Brand Identity", "Package Design"],
       cover: {
         src: "./가상 프로젝트 이미지 2.png",
         alt: "노란 배경 앞에 과일과 함께 놓인 탄산음료 네 잔",
@@ -86,27 +88,55 @@ const portfolioContent = {
       ],
     },
     {
-      id: "sonic-room",
-      title: "SONIC ROOM 소닉 룸",
-      summary: "실시간 그룹 리스닝 파티 UX 리뉴얼",
-      detailSummary: "여러 사용자가 같은 음악을 실시간으로 들으며 채팅과 리액션으로 소통하는 그룹 청취 기능의 사용성 개선 프로젝트입니다. (가상으로 만든 프로젝트입니다)",
-      field: ["UX", "인터렉션 디자인"],
+      id: "dangyeonhee",
+      title: "카페 당연희",
+      summary: "당류와 맛을 한눈에 살펴보고 고르는 카페 브랜드 제안",
+      fields: ["Branding"],
+      services: ["브랜드 전략", "메뉴 디자인"],
       cover: {
-        src: "./가상 프로젝트 이미지 3.png",
-        alt: "색종이가 흩날리는 공연장에서 손을 들어 올린 관객들",
+        src: "./assets/dangyeonhee/03-personality.png",
+        alt: "카페 당연희 브랜드 카드와 테이크아웃 컵. 당은 덜고, 기쁨을 담다.",
       },
-      blocks: [
-        { section: "challenge", text: "기존 채팅 위주 화면에서는 실시간 채팅과 리액션이 빠르게 흐르면서 현재 재생 중인 구간(파트·가사·타임라인)과 참여자들의 반응이 겹쳐 맥락을 놓치기 쉬웠습니다." },
-        { section: "approach", text: "청취 중 사용자 행동 흐름을 분석해 '음악 감상 맥락'과 '실시간 반응'의 시각적 위계를 재조정했습니다. 재생 진행 바·구간 마커 영역과 감정 반응·메시지 레이어를 분리하고, 과도한 시각적 소음을 줄이면서도 참여감을 살리는 마이크로 인터랙션 및 모션 스펙을 설계했습니다." },
-        { section: "result", text: "리서치 인사이트, 개선된 유저 플로우, 인터랙션 스펙, 반응형 웹/앱 주요 화면 시안을 도출해 실시간 소셜 청취 경험의 가독성과 몰입도를 높이는 방향을 제시했습니다." },
-      ],
+      story: {
+        title: "카페 당연희",
+        lead: "한 잔의 당류와 맛을 주문 전에 알 수 있다면 어떨까요?",
+        note: "가상 프로젝트",
+        keyVisual: { ratio: "3:2", caption: "Fig. 01　당은 덜고, 기쁨을 담다." },
+        sections: [
+          {
+            id: "research", menu: "리서치", number: "01　/　RESEARCH",
+            title: "주문 앞에서 망설이는 두 가지 이유",
+            blocks: [
+              { type: "text", text: "‘이 숫자는 한 잔 기준일까?’ ‘덜 달면 어떤 맛일까?’ 메뉴판을 보는 손님의 입장에서 두 질문을 가정했습니다. 당류를 비교할 기준과 맛을 짐작할 단서가 각각 어디에 필요한지 살펴봤습니다." },
+              { type: "image", ratio: "3:2", image: { src: "./assets/dangyeonhee/01-research.png", alt: "한 잔 기준인지, 어떤 맛인지 묻는 두 장의 메모" }, caption: "Fig. 02　당류 표기와 맛에 관한 질문" },
+            ],
+          },
+          {
+            id: "concept", menu: "콘셉트", number: "02　/　CONCEPT",
+            title: "당신을 생각한 한 잔",
+            blocks: [
+              { type: "text", text: "카페 당연희의 첫인사를 ‘오늘은 어떤 기쁨을 담아드릴까요?’로 정했습니다. 손님이 좋아하는 맛부터 떠올릴 수 있도록 메뉴 이름 곁에는 향을 묘사하는 짧은 문장을 두었습니다." },
+              { type: "image", ratio: "3:2", image: { src: "./assets/dangyeonhee/02-concept.png", alt: "햇빛이 드는 나무 테이블에 놓인 라테와 ‘당신을 생각한 한 잔’ 카드" }, caption: "Fig. 03　테이블 위에서 만나는 브랜드 문장" },
+            ],
+          },
+          {
+            id: "ordering", menu: "주문 경험", number: "03　/　ORDERING",
+            title: "맛을 고르고, 한 잔의 정보를 확인하기",
+            blocks: [
+              { type: "text", text: "메뉴판에서는 ‘부드러운 바닐라 향’과 ‘산뜻한 레몬 향’을 그림과 함께 비교합니다. 음료를 고른 다음에는 옆 카드에서 한 잔 기준 당류, 감미료, 원재료를 차례로 확인할 수 있도록 구성했습니다." },
+              { type: "image", ratio: "3:2", image: { src: "./assets/dangyeonhee/04-ordering.png", alt: "바닐라 라테와 레몬 티 메뉴판, 당류와 원재료 정보 카드 시안" }, caption: "Fig. 04　메뉴판과 음료별 안내 카드 시안 · 실제 수치 미기재" },
+            ],
+          },
+        ],
+      },
     },
     {
       id: "verdant-archive",
       title: "버던트 아카이브",
       summary: "도심 속 소형 식물·조경 스튜디오 웹사이트",
       detailSummary: "원룸·오피스 등 비교적 작은 공간에 맞춘 식물 스타일링과 정기 관리 구독 서비스를 제공하는 스튜디오의 반응형 웹사이트입니다. (가상으로 만든 프로젝트입니다)",
-      field: ["웹 디자인", "에디토리얼 디자인"],
+      fields: ["Digital", "Editorial"],
+      services: ["웹 디자인", "에디토리얼 디자인"],
       cover: {
         src: "./가상 프로젝트 이미지 4.png",
         alt: "햇빛이 들어오는 실내 선반 위의 작은 화분들",
@@ -122,7 +152,8 @@ const portfolioContent = {
       title: "PULSE RUN CLUB 펄스 런 클럽",
       summary: "야간 러닝 크루 시즌 캠페인 및 굿즈",
       detailSummary: "도심 야간 러닝 크루의 가을·겨울 시즌 모집을 위한 그래픽 캠페인과 멤버십 굿즈 시리즈입니다. (가상으로 만든 프로젝트입니다)",
-      field: ["캠페인 그래픽", "MD 디자인"],
+      fields: ["Graphic"],
+      services: ["캠페인 그래픽", "MD 디자인"],
       cover: {
         src: "./가상 프로젝트 이미지 5.png",
         alt: "벽을 배경으로 달리는 사람을 담은 흑백 사진",
@@ -138,7 +169,8 @@ const portfolioContent = {
       title: "메무아르 비스트로",
       summary: "와인 페어링 다이닝 메뉴 및 브랜드 경험",
       detailSummary: "계절 식재료와 내추럴 와인 페어링을 선보이는 소규모 비스트로의 온·오프라인 접점 디자인 프로젝트입니다. (가상으로 만든 프로젝트입니다)",
-      field: ["그래픽 디자인", "편집 디자인"],
+      fields: ["Editorial", "Graphic"],
+      services: ["그래픽 디자인", "편집 디자인"],
       cover: {
         src: "./가상 프로젝트 이미지 6.png",
         alt: "검은 커튼 앞 테이블에 놓인 와인 두 잔과 포도",

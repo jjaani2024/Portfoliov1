@@ -1,5 +1,5 @@
 const {element, link, picture} = DesignUI;
-const { owner, projects, featured } = portfolioContent;
+const { owner, projects, featured } = typeof portfolioContent === "undefined" ? {} : (portfolioContent ?? {});
 const main = document.querySelector("#main");
 const headerTitle = document.querySelector(".site-project-title");
 const footerWorks = document.querySelector(".detail-footer-works");
@@ -34,16 +34,11 @@ function worksHref({ fields = [], badgeLayout } = {}) {
 }
 
 function projectFields(project) {
-  const fields = Array.isArray(project.field) ? project.field : [project.field];
-  return [...new Set(fields.map(field => field?.trim()).filter(Boolean))];
+  return [...new Set(project.fields || [])].filter(field => portfolioContent.workFields.includes(field));
 }
 
-function representativeFields(project) {
-  return projectFields(project).slice(0, 2);
-}
-
-function availableWorkFields() {
-  return [...new Set(projects.flatMap(representativeFields))];
+function services(project) {
+  return [...new Set(project.services || [])].filter(Boolean);
 }
 
 function readRoute(url = new URL(location.href)) {
@@ -52,8 +47,7 @@ function readRoute(url = new URL(location.href)) {
   if (id !== null) return { page: "detail", id };
   if (requestedPage === "works") {
     const requestedFields = url.searchParams.getAll("field").filter(Boolean);
-    const availableFields = new Set(availableWorkFields());
-    const fields = [...new Set(requestedFields)].filter(field => availableFields.has(field));
+    const fields = [...new Set(requestedFields)].filter(field => portfolioContent.workFields.includes(field));
     return { page: "works", fields, badgeLayout: url.searchParams.get("badges") };
   }
   if (requestedPage === "about") return { page: "about" };
@@ -68,7 +62,7 @@ function projectLink(project, className, preview, ...children) {
 
 function fieldTags(project) {
   return element("div", "field-tags project-badges",
-    ...representativeFields(project).map(field => element("span", "project-badge", field)));
+    ...services(project).slice(0, 2).map(field => element("span", "project-badge", field)));
 }
 
 function addHoverPreview(preview, src) {
@@ -134,8 +128,8 @@ function home() {
 
 function about() {
   const profile = owner.about || {};
-  const contact = element("button", "text-link about-contact", "Contact를 기다립니다.", arrow("↗"));
-  contact.type = "button";
+  const contact = element("a", "text-link about-contact", "Contact를 기다립니다.", arrow("↗"));
+  contact.href = "mailto:" + owner.email;
   contact.dataset.contact = "";
   contact.hidden = !owner.email;
 
@@ -152,9 +146,9 @@ function about() {
 }
 
 function works({ fields: selectedFields, badgeLayout }) {
-  const fields = availableWorkFields();
+  const fields = portfolioContent.workFields;
   const results = selectedFields.length
-    ? projects.filter(project => representativeFields(project).some(field => selectedFields.includes(field)))
+    ? projects.filter(project => projectFields(project).some(field => selectedFields.includes(field)))
     : projects;
   const filters = element("nav", "field-tags work-filters");
   filters.setAttribute("aria-label", "작업 분야 필터");
@@ -256,11 +250,11 @@ function renderBlock(block, project, sectionTitle) {
   }
 }
 
-function detailContent(project) {
-  const sections = new Map(detailSections.map(({ id }) => [id, []]));
+function detailContent(project, navigation) {
+  const sections = new Map(navigation.map(({ id }) => [id, []]));
   let section = "overview";
   for (const block of project.blocks || []) {
-    const next = detailSections.find(({ id, title }) => block.section === id || block.heading === title);
+    const next = navigation.find(({ id, title }) => block.section === id || block.heading === title);
     if (next) section = next.id;
     sections.get(section).push(block);
   }
@@ -280,18 +274,18 @@ function detailOverview(project, heading) {
     return element("div", "", term, element("dd", "", value || "[내용 필요]"));
   }));
   const title = element("div", "detail-title", element("h1", "", project.title));
-  const fields = projectFields(project);
-  if (fields.length) title.append(element("p", "detail-fields", fields.join(" · ")));
+  const fields = services(project);
   const summary = element("div", "detail-overview-copy", heading,
     element("p", "lead", project.detailSummary || project.summary || "[내용 필요]"));
+  if (fields.length) summary.append(element("p", "detail-fields", fields.join(" · ")));
   return element("div", "detail-intro", title, metadata, summary);
 }
 
-function legacyBody(project) {
-  const blocks = detailContent(project);
+function legacyBody(project, navigation) {
+  const blocks = detailContent(project, navigation);
   const body = element("article", "detail-body");
   const overviewCover = blocks.get("overview").find(block => block.layout === "이미지 한 장" && block.cover);
-  for (const { id, title } of detailSections) {
+  for (const { id, title } of navigation) {
     const sectionId = "detail-" + id;
     const heading = id === "overview" ? element("h2", "detail-overview-label", title) : element("h2", "", title);
     const section = element("section", "detail-section");
@@ -319,10 +313,10 @@ function legacyBody(project) {
 
 function details(project, origin) {
   const { story } = project;
-  const body = story ? projectStory(story, project.cover) : legacyBody(project);
-  const navigation = story
-    ? [detailSections[0], ...story.sections.map(({ id, menu, title }) => ({ id, title: menu || title }))]
-    : detailSections;
+  const sections = story?.sections ?? project.sections ?? detailSections.slice(1);
+  const navigation = [detailSections[0], ...sections.map(({ id, menu, title }) => ({ id, title: menu || title }))];
+  const label = [...services(project), story?.note].filter(Boolean).join(" · ");
+  const body = story ? projectStory({ ...story, label }, project.cover) : legacyBody(project, navigation);
   const panel = element("aside", "detail-indicator");
   const menu = element("nav", "detail-section-menu");
   menu.setAttribute("aria-label", "프로젝트 목차");
@@ -391,15 +385,29 @@ function updateIndicatorFromHash() {
 
 let renderedQuery;
 
+const failureTemplate = document.querySelector("#load-error");
 function render() {
+  try {
+    renderPage();
+  } catch (error) {
+    console.error(error);
+    headerTitle.hidden = footerWorks.hidden = true;
+    main.replaceChildren(failureTemplate.content.cloneNode(true));
+  }
+}
+
+function renderPage() {
+  if (!owner || !Array.isArray(projects) || projects.some(item => !item?.id || !item.title)) {
+    throw new Error("프로젝트 목록 형식을 확인해 주세요.");
+  }
   renderedQuery = location.search;
   detailAnchor = "";
   const route = readRoute();
   const project = route.page === "detail" ? projects.find(entry => entry.id === route.id) : null;
   const siteTitle = (owner.name || "[이름]") + " Portfolio";
-  headerTitle.textContent = project?.story
-    ? project.story.field + " / " + project.story.title
-    : project?.title || "";
+  headerTitle.textContent = project
+    ? [projectFields(project)[0]?.toUpperCase(), project.story?.title || project.title].filter(Boolean).join(" / ")
+    : "";
   headerTitle.hidden = !project;
   footerWorks.hidden = !project;
   main.dataset.page = route.page;
@@ -514,9 +522,9 @@ window.addEventListener("resize", () => {
   fitWorkFilterSelection();
 });
 document.fonts.ready.then(fitWorkFilterSelection);
-let activeTransition;
 
-document.addEventListener("click", async event => {
+
+document.addEventListener("click", event => {
   const panel = main.querySelector("#works-filters");
   if (panel) {
     if (event.target.closest("[data-filter-toggle]")) {
@@ -534,8 +542,13 @@ document.addEventListener("click", async event => {
     if (!panel.hidden && !panel.contains(event.target)) setWorkFiltersOpen(false);
   }
 
-  if (event.target.closest("[data-section-link]")) {
-    requestAnimationFrame(updateIndicatorFromHash);
+  const sectionLink = event.target.closest("[data-section-link]");
+  if (sectionLink && !event.defaultPrevented && event.button === 0 &&
+      !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+    event.preventDefault();
+    if (location.hash !== sectionLink.hash) history.pushState(history.state, "", sectionLink.hash);
+    scrollToHash();
+    updateIndicatorFromHash();
     return;
   }
 
@@ -545,34 +558,22 @@ document.addEventListener("click", async event => {
 
   event.preventDefault();
   const url = new URL(entry.href);
-  if (activeTransition) {
-    activeTransition.skipTransition();
-    await activeTransition.updateCallbackDone;
-  }
-
   const cover = entry.querySelector("[data-cover]");
-  const source = readRoute();
+  const source = cover ? readRoute() : null;
   const state = cover ? { projectOrigin: { ...source, scroll: window.scrollY } } : null;
   const returnScroll = entry.hasAttribute("data-return-to-origin") ? history.state?.projectOrigin?.scroll : 0;
-  if (!cover || cover.querySelector(".project-image-fallback") || reducedMotion.matches || !document.startViewTransition) {
-    openRoute(url, state, returnScroll, entry);
-    return;
-  }
-
-  cover.style.viewTransitionName = "project-cover";
-  let destination;
-  const transition = document.startViewTransition(() => {
-    openRoute(url, state, returnScroll);
-    destination = main.querySelector("[data-detail-cover]");
-    if (destination) destination.style.viewTransitionName = "project-cover";
-  });
-  activeTransition = transition;
-  const clearTransition = () => {
-    cover.style.viewTransitionName = "";
-    if (destination) destination.style.viewTransitionName = "";
-    if (activeTransition === transition) activeTransition = undefined;
-  };
-  transition.finished.then(clearTransition, clearTransition);
+  // 문서 전체의 전환 대기 없이 새 목차를 즉시 조작할 수 있게 한다.
+  const from = cover && !reducedMotion.matches && !cover.querySelector(".project-image-fallback")
+    ? cover.getBoundingClientRect() : null;
+  openRoute(url, state, returnScroll, entry);
+  const image = main.querySelector("[data-detail-cover]");
+  if (!from || !image) return;
+  const to = image.getBoundingClientRect();
+  if (!to.width || !to.height) return;
+  image.style.setProperty("--cover-from",
+    `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width}, ${from.height / to.height})`);
+  image.classList.add("cover-enter");
+  image.addEventListener("animationend", () => image.classList.remove("cover-enter"), { once: true });
 });
 
 document.addEventListener("keydown", event => {
@@ -584,7 +585,6 @@ document.addEventListener("keydown", event => {
 });
 
 window.addEventListener("popstate", () => {
-  activeTransition?.skipTransition();
   if (renderedQuery !== location.search) render();
-  requestAnimationFrame(updateIndicator);
+  requestAnimationFrame(updateIndicatorFromHash);
 });

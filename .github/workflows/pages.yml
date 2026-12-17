@@ -29,6 +29,7 @@ jobs:
           files=(
             index.html styles.css content.js site-shell.js portfolio.js
             assets/kino-log-hover.jpg assets/terra-{1..4}.png
+            assets/dangyeonhee/{01-research,02-concept,03-personality,04-ordering}.png
             design-system/components/{story.css,blocks.css,blocks.js,carousel.css,carousel.js}
             design-system/index.css
             design-system/foundations/{tokens,base}.css

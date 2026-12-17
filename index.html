@@ -31,13 +31,27 @@
         <a href="?page=works" data-page-link="works" data-route lang="en">Works</a>
       </div>
       <div class="site-nav-contact" aria-label="연락처">
-        <button type="button" class="nav-email" data-contact lang="en">Email</button>
+        <a class="nav-email" data-contact lang="en" href="mailto:bonahong23@gmail.com">Email</a>
         <span class="nav-placeholder" lang="en">Instagram</span>
         <span class="nav-placeholder" lang="en">Discord</span>
       </div>
     </nav>
     <div class="site-content">
       <main id="main" tabindex="-1">
+        <template id="load-error">
+          <section class="inner-page">
+            <h1>페이지를 불러오지 못했어요.</h1>
+            <p>연결을 확인한 뒤 다시 시도해 주세요.</p>
+            <a class="text-link" href="">다시 시도</a>
+            <a class="text-link" href="mailto:bonahong23@gmail.com">이메일로 문의하기</a>
+          </section>
+        </template>
+        <script>
+          const errorView = document.getElementById("load-error");
+          document.addEventListener("DOMContentLoaded", () => {
+            if (errorView.isConnected) errorView.parentNode.replaceChildren(errorView.content.cloneNode(true));
+          });
+        </script>
         <noscript><p>프로젝트를 보려면 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
       </main>
       <footer class="site-footer" id="contact">
