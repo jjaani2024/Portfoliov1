@@ -8,7 +8,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
 ROOT = Path(__file__).resolve().parent
-SOURCE_FILES = ("index.html", "styles.css", "content.js", "site-shell.js", "portfolio.js")
+SOURCE_FILES = ("index.html", "styles.css", "content.js", "site-shell.js", "portfolio.js", "motifs.js", "motifs.css")
 PLAYGROUND_PAGES = {"layout", "ratio", "type", "background", "responsive", "sample"}
 
 
@@ -108,7 +108,12 @@ class PreviewHandler(SimpleHTTPRequestHandler):
             self.send_error(404, "index.html was not found")
         else:
             query = parse_qs(urlsplit(self.path).query)
-            if query.get("page", [""])[0] in PLAYGROUND_PAGES:
+            if query.get("page") == ["motif"]:
+                page = page.replace("</head>", """
+  <link rel="stylesheet" href="./playground/motif/lab.css">
+  <script type="module" src="./playground/motif/lab.js"></script>
+</head>""")
+            elif query.get("page", [""])[0] in PLAYGROUND_PAGES:
                 page = playground_html(page)
             script = reload_script(current)
             page = page.replace("</body>", script + "</body>", 1) if "</body>" in page else page + script

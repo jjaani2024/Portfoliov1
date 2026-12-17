@@ -1,0 +1,43 @@
+:root{--bean:var(--color-accent);--size:24px;--edge:4px}
+#bean{position:fixed;z-index:50;font:14px/1.5 var(--font-body);color:#302e2a}
+#bean{right:0;top:50%;transform:translateY(-50%)}
+:is(#bean,#strip) button{font:inherit;cursor:pointer;color:inherit;background:none;border:0;padding:9px}
+#bean>button{display:flex;align-items:center;justify-content:flex-end;min-width:44px;min-height:44px;padding:0 var(--edge) 0 0;color:var(--bean);position:relative;z-index:1}
+#bean nav{
+  --row:min(44px,12dvh);
+  position:absolute;right:0;top:50%;width:max-content;
+  padding:6px calc(var(--edge) + var(--size) + 12px) 6px 16px;
+
+  transform:translateY(calc(-6px - (var(--index,0) + .5) * var(--row)));
+  transition:transform 320ms ease,opacity 260ms ease;
+}
+#bean nav[inert]{opacity:0;pointer-events:none}
+#bean a{display:flex;align-items:center;justify-content:flex-end;height:var(--row);color:#65635e;transition:color 200ms}
+#bean .now,#bean a{
+  text-shadow:0 0 2px white,0 0 4px white,0 0 6px white,0 0 10px white;
+}
+#bean svg{filter:drop-shadow(0 0 2px #fffd)}
+#bean .now{
+  position:absolute;right:calc(var(--edge) + var(--size) + 12px);top:50%;
+  transform:translateY(-50%);white-space:nowrap;pointer-events:none;
+  font-weight:750;color:var(--color-link-default);opacity:0;transition:opacity 320ms ease;
+}
+#bean .now.visible{opacity:1;transition-duration:160ms}
+#bean a:hover{text-decoration:underline}
+#bean a[aria-current]{color:var(--color-link-default);font-weight:750}
+@media(prefers-reduced-motion:reduce){#bean nav,#bean a,#bean .now,#bean .now.visible{transition:none}}
+#strip{width:100%;min-width:0;padding:20px 0;color:var(--bean)}
+.site-footer .detail-footer-works:not([hidden]){display:inline-flex;margin-inline-end:auto}
+.site-footer{padding-top:12px}
+#strip .paper{display:grid;place-items:center;min-height:120px;padding:12px 4px;gap:8px}
+#strip button{display:block;margin-left:auto;color:var(--color-link-default)}
+#strip svg{width:min(34px,90%);overflow:visible}
+#strip button:disabled{opacity:.45}
+#bean svg{width:var(--size);overflow:visible}
+body:has(#bean) .detail-indicator{display:none}
+body:has(#bean) .detail-layout{grid-template-columns:minmax(0,1fr)}
+.site-footer .detail-return{display:flex;flex-direction:row;border:0;padding:0;margin-right:auto}
+#bean svg{height:var(--size)}
+@media (any-hover: hover) and (any-pointer: fine) {
+  #main[data-page="works"] .project-card-link { cursor:var(--card-cursor,pointer); }
+}

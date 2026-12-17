@@ -27,7 +27,7 @@ jobs:
           site="$RUNNER_TEMP/site"
           mkdir "$site"
           files=(
-            index.html styles.css content.js site-shell.js portfolio.js
+            index.html styles.css content.js site-shell.js portfolio.js motifs.js motifs.css
             assets/kino-log-hover.jpg assets/terra-{1..4}.png
             assets/dangyeonhee/{01-research,02-concept,03-personality,04-ordering}.png
             design-system/components/{story.css,blocks.css,blocks.js,carousel.css,carousel.js}

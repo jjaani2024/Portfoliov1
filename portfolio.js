@@ -102,6 +102,7 @@ function projectCard(project, { overlayBadges = false, hoverPreview = false } = 
   const card = element("article", "project-card",
     projectLink(project, "project-card-link", preview, preview, title),
     fieldTags(project));
+  if (window.PortfolioMotifs) card.style.setProperty("--card-cursor", PortfolioMotifs.cardCursor(project.id));
   card.classList.toggle("project-card--overlay", overlayBadges);
   return card;
 }
@@ -386,7 +387,9 @@ function updateIndicatorFromHash() {
 let renderedQuery;
 
 const failureTemplate = document.querySelector("#load-error");
+let disposeMotifs;
 function render() {
+  disposeMotifs?.();
   try {
     renderPage();
   } catch (error) {
@@ -434,6 +437,9 @@ function renderPage() {
       main.replaceChildren(...home());
   }
 
+  if (!document.querySelector('script[src$="/motif/lab.js"]')) {
+    disposeMotifs = window.PortfolioMotifs?.mount(project, projects);
+  }
   const activePage = route.page === "detail" ? "works" : route.page;
   for (const entry of menuLinks) {
     if (entry.dataset.pageLink === activePage) entry.setAttribute("aria-current", "page");
