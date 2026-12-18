@@ -26,7 +26,7 @@
 **완료 기준**  
 방문자가 선택한 채널에서 연락을 시작할 수 있다. 이 예시에서는 **메일 앱에 작성한 초안이 열리는 시점**을 완료로 본다. 메일 전송은 방문자가 메일 앱에서 진행한다.
 
-![해피패스 실제 화면 4단계. 홈에서 Works 열기, UXUI로 좁히기, 키노로그의 접근 구간 읽기, 이메일 문의 작성](docs/srs-images/happy-path.png)
+![해피패스 실제 화면 4단계. 홈에서 Works 열기, UXUI로 좁히기, 키노로그의 접근 구간 읽기, 이메일 문의 작성](images/happy-path.png)
 
 *그림 1. 웹 미리보기에서 캡처한 이메일 경로. 이메일 주소와 문의 내용은 예시이며, 마지막 화면은 메일 앱을 열기 직전이다.*
 
@@ -40,7 +40,7 @@
 
 Chrome에서 가상 데이터를 일시적으로 비워 A를, 분야 선택을 유지한 채 해당 분야의 작업을 제거해 B를, 키노로그의 썸네일 요청 한 건에 404를 반환해 C를 재현했다. 필터 네 개는 등록 건수와 관계없이 고정한다. 따라서 유효한 분야의 마지막 작업이 사라져도 해당 분야 선택을 유지하고 B를 표시한다. 전체 공개 작업이 없으면 A가 우선한다.
 
-![실제 Works의 예외 화면 세 가지. 작업 없음의 소개 보기, 필터 결과 없음의 전체 작업 보기, 이미지 실패의 프로젝트 상세 보기](docs/srs-images/exception-flows-implemented.png)
+![실제 Works의 예외 화면 세 가지. 작업 없음의 소개 보기, 필터 결과 없음의 전체 작업 보기, 이미지 실패의 프로젝트 상세 보기](images/exception-flows-implemented.png)
 
 *그림 2. Chrome 데스크톱에서 재현한 세 가지 예외 상태.*
 
@@ -59,7 +59,7 @@ Chrome에서 가상 데이터를 일시적으로 비워 A를, 분야 선택을 �
 
 ## 5. 공통 규칙
 
-- `content.js`의 `workFields` 순서대로 Branding, Digital, Graphic, Editorial 네 분야만 사용한다. All은 선택 해제다. 프로젝트의 `fields`에는 한 개 이상 지정하고 첫 항목을 대표 분야로 삼는다. 모든 지정 분야에서 검색된다.
+- `src/data/content.js`의 `workFields` 순서대로 Branding, Digital, Graphic, Editorial 네 분야만 사용한다. All은 선택 해제다. 프로젝트의 `fields`에는 한 개 이상 지정하고 첫 항목을 대표 분야로 삼는다. 모든 지정 분야에서 검색된다.
 - `services`는 세부 작업을 자유롭게 입력하는 목록이다. 홈과 Works 카드에는 앞의 최대 두 개, 상세 소개 문장 아래에는 모두 표시한다. 필터에는 사용하지 않는다.
 - 상세 헤더는 대표 분야 대문자 / 상세 제목이다. Editorial로 버던트 아카이브를 열어도 DIGITAL / 버던트 아카이브로 표시한다.
 - 카드의 분야 캡션은 읽기용이다. **썸네일이나 제목**을 누르면 상세가 열리고, 분야로 목록을 좁히는 동작은 Works 상단의 **필터**에서 한다.
@@ -78,7 +78,7 @@ Chrome에서 가상 데이터를 일시적으로 비워 A를, 분야 선택을 �
 
 **Figma 캡처 · `WRK-FILTER-01` · Works 진입 화면**
 
-![Works에 가상 프로젝트 6개와 필터 버튼이 표시된 Figma 화면](docs/srs-images/srs-works.png)
+![Works에 가상 프로젝트 6개와 필터 버튼이 표시된 Figma 화면](images/srs-works.png)
 
 ### 선택·해제·닫기
 
@@ -92,7 +92,7 @@ Chrome에서 가상 데이터를 일시적으로 비워 A를, 분야 선택을 �
 
 **Figma 캡처 · `WRK-FILTER-01.02`~`.04` · `All`이 선택된 필터 창**
 
-![Figma 분야 필터 창의 전체 해제 버튼, 닫기 버튼, 분야 선택지](docs/srs-images/srs-filter.png)
+![Figma 분야 필터 창의 전체 해제 버튼, 닫기 버튼, 분야 선택지](images/srs-filter.png)
 
 ### 상태 유지와 예외
 
@@ -122,11 +122,11 @@ Chrome에서 가상 데이터를 일시적으로 비워 A를, 분야 선택을 �
 
 **Figma 캡처 · `DTL-TOC-01` · PC 오른쪽 목차**
 
-![키노로그 상세의 오른쪽 목차를 보여주는 PC Figma 화면](docs/srs-images/srs-desktop-toc.png)
+![키노로그 상세의 오른쪽 목차를 보여주는 PC Figma 화면](images/srs-desktop-toc.png)
 
 **이전 Figma 시안 · `DTL-TOC-01` · 모바일 하단 배치는 현재 적용하지 않는다.**
 
-![키노로그 상세의 하단 고정 목차에 개요, 과제, 접근, 결과가 표시된 모바일 Figma 화면](docs/srs-images/srs-mobile-toc.png)
+![키노로그 상세의 하단 고정 목차에 개요, 과제, 접근, 결과가 표시된 모바일 Figma 화면](images/srs-mobile-toc.png)
 
 ### 목록으로 이동 · `DTL-WORKS-01`
 
@@ -162,7 +162,7 @@ Chrome에서 가상 데이터를 일시적으로 비워 A를, 분야 선택을 �
 |---|---|
 | **Instagram·Discord 링크** | 메뉴에 텍스트로 표시된다. 연락 목적지 URL 연결이 남아 있다. |
 | **사이트 내 이메일 전송** | 현재 사이트는 메일 앱에서 초안을 여는 단계까지 제공한다. 사이트 내부 전송 기능은 미구현이다. |
-| **CMS** | 프로젝트는 `content.js`에서 직접 관리한다. 별도 등록 화면은 미구현이다. |
+| **CMS** | 프로젝트는 `src/data/content.js`에서 직접 관리한다. 별도 등록 화면은 미구현이다. |
 | **다음 할 일 · 접근성 개선** | 분야와 스크롤 위치는 복원된다. 다음 단계에서 목록 복귀 시 진입했던 카드에 키보드 초점을 복원한다. 현재 검사는 Works 제목 초점까지다. |
 | **Figma 시연 범위** | 목차 클릭에 따른 이동과 강조를 시연한다. 직접 스크롤할 때의 자동 강조는 웹사이트에서 확인한다. 이메일 모달은 작성 흐름을 시연한다. |
 
@@ -173,14 +173,14 @@ Chrome에서 필터 복수 선택·해제, 필터가 적용된 목록으로 복�
 
 ## 10. 배포와 열람 권한
 
-GitHub Pages의 배포 소스는 **GitHub Actions**로 설정한다. [배포 워크플로](.github/workflows/pages.yml)는 `main`에서 실행되며 사이트 구동에 필요한 파일만 별도 폴더에 모아 게시한다. 문서와 Playground는 게시 대상에서 제외한다. [공개 저장소](https://github.com/jjaani2024/Portfoliov1)에서는 해당 원본을 볼 수 있다. 기존 Sites는 소유자만 접근할 수 있다. [포트폴리오 공개 주소](https://jjaani2024.github.io/Portfoliov1/)
+GitHub Pages의 배포 소스는 **GitHub Actions**로 설정한다. [배포 워크플로](../.github/workflows/pages.yml)는 `main`에서 실행되며 사이트 구동에 필요한 파일만 별도 폴더에 모아 게시한다. 문서와 Playground는 게시 대상에서 제외한다. [공개 저장소](https://github.com/jjaani2024/Portfoliov1)에서는 해당 원본을 볼 수 있다. 기존 Sites는 소유자만 접근할 수 있다. [포트폴리오 공개 주소](https://jjaani2024.github.io/Portfoliov1/)
 
 | 전제조건 | 행동 | 결과와 확인 |
 |---|---|---|
 | 로컬에서 파일을 수정했다. | 작업자가 수정 사항을 저장하거나 로컬에서 커밋한다. | 로컬 미리보기에서 수정 사항을 확인할 수 있다. 공유 주소의 배포 버전은 유지된다. |
 | 변경을 커밋했거나 같은 버전을 다시 배포한다. | `main`에 푸시하거나 Actions에서 `main`을 선택해 수동 실행한다. | `Deploy portfolio to GitHub Pages`의 대상 커밋과 `build`·`deploy` 성공을 확인한다. |
-| GitHub Pages 배포가 성공했다. | 방문자가 기존 GitHub Pages 주소를 연다. | 로그인 없이 최신 배포 버전을 본다. 배포 뒤 홈·Works·키노로그 상세 주소와 변경된 화면을 확인한다. 공유 주소의 `SRS.md`와 `playground/motif/lab.js`가 404를 반환하는지도 확인한다. |
+| GitHub Pages 배포가 성공했다. | 방문자가 기존 GitHub Pages 주소를 연다. | 로그인 없이 최신 배포 버전을 본다. 배포 뒤 홈·Works·키노로그 상세 주소와 변경된 화면을 확인한다. 공유 주소의 `docs/SRS.md`와 `playground/motif/lab.js`가 404를 반환하는지도 확인한다. |
 | GitHub Pages 배포가 실패했다. | 작업자가 Actions에서 실패한 단계를 확인하고 문제를 수정한 커밋을 `main`에 푸시한다. | 새 배포 결과를 확인한다. 실패한 커밋은 배포 완료로 기록하지 않는다. |
 | 이전 Sites 주소를 받은 방문자가 있다. | 방문자가 로그인하지 않은 상태에서 이전 주소를 연다. | 기존 Sites는 포트폴리오 화면을 공개하지 않는다. 새 GitHub Pages 주소를 공유한다. |
 
-수정에서 배포 확인까지의 순서는 [README의 팀 공유 안내](README.md#github-pages와-팀-공유-링크)에 정리한다.
+수정에서 배포 확인까지의 순서는 [배포 및 복구 가이드](DEPLOYMENT.md)에 정리한다.

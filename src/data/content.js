@@ -1,4 +1,4 @@
-// 사이트 소개와 프로젝트를 이 파일에서 관리합니다. 작성 예시는 README.md를 참고하세요.
+// 사이트 소개와 프로젝트를 이 파일에서 관리합니다. 작성 예시는 docs/CONTENT.md를 참고하세요.
 const portfolioContent = {
   workFields: ["Branding", "Digital", "Graphic", "Editorial"],
   owner: {
