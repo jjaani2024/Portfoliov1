@@ -29,8 +29,10 @@ jobs:
           files=(
             index.html src/css/{styles,motifs}.css src/data/content.js
             src/js/{site-shell,portfolio,motifs}.js
-            assets/kino-log-hover.jpg assets/terra-{1..4}.png
-            assets/dangyeonhee/{01-research,02-concept,03-personality,04-ordering}.png
+            assets/projects/{kino-log,terra-brew,verdant-archive,pulse-run-club,memoire-bistro}/cover.png
+            assets/projects/kino-log/hover.jpg
+            assets/projects/terra-brew/0{1..4}.png
+            assets/projects/dangyeonhee/{01-research,02-concept,03-personality,04-ordering}.png
             design-system/components/{story.css,blocks.css,blocks.js,carousel.css,carousel.js}
             design-system/index.css
             design-system/foundations/{tokens,base}.css
@@ -42,15 +44,6 @@ jobs:
             mkdir -p "$site/$(dirname "$file")"
             cp "$file" "$site/$file"
           done
-          # Git stores NFC names, while content.js uses decomposed Korean URLs.
-          python3 - "$site" <<'PY'
-          from pathlib import Path
-          import re, shutil, sys, unicodedata
-
-          content = Path("src/data/content.js").read_text(encoding="utf-8")
-          for name in re.findall(r'src:\s*"\./([^/"]+\.png)"', content):
-              shutil.copyfile(unicodedata.normalize("NFC", name), Path(sys.argv[1]) / name)
-          PY
       - uses: actions/upload-pages-artifact@v4
         with:
           path: ${{ runner.temp }}/site

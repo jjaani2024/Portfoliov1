@@ -30,10 +30,10 @@ const portfolioContent = {
       fields: ["Digital"],
       services: ["UXUI", "프로덕트"],
       cover: {
-        src: "./가상 프로젝트 이미지 1.png",
+        src: "./assets/projects/kino-log/cover.png",
         alt: "어두운 영화관 중앙 통로 양옆으로 늘어선 붉은 좌석",
       },
-      hoverCover: "./assets/kino-log-hover.jpg", // PC 홈 대표작과 작업 목록의 임시 호버 이미지
+      hoverCover: "./assets/projects/kino-log/hover.jpg", // PC 홈과 Works에서 사용할 호버 이미지
       blocks: [
         { section: "challenge", text: "상업 OTT 위주의 추천 알고리즘과 달리, 독립영화 관객은 상영관·시간표·GV 일정·개별 회차별 감상을 파편화된 채널(인스타그램, 커뮤니티, 메모장 등)에서 따로 관리하며 탐색과 기록에 피로도를 겪습니다." },
         { section: "approach", text: "극장 환경과 기록 습관을 고려해 저조도 환경에서 눈부심을 줄이는 다크 모드 컬러 토큰을 설계했습니다. 날짜·극장·GV 유무를 빠르게 비교할 수 있도록 캘린더 뷰와 리스트 뷰를 전환하는 탐색 구조를 만들고, 영화 관람 중과 직후의 기록 흐름을 분리해 씬(Scene) 태그와 짧은 감상 카드를 빠르게 남길 수 있도록 프로토타이핑했습니다." },
@@ -63,10 +63,10 @@ const portfolioContent = {
             { type: "image", span: 6, height: "short", caption: "Fig. 02　빛을 담는 유리" },
             { type: "grid", split: "3:3", height: "short", caption: "Fig. 03–06　유리잔과 과일의 디테일",
               images: [
-                { src: "./assets/terra-1.png", alt: "유리잔 옆에 세운 라임 단면" },
-                { src: "./assets/terra-2.png", alt: "붉은 음료와 블루베리를 넣은 음료" },
-                { src: "./assets/terra-3.png", alt: "라임과 수박 조각" },
-                { src: "./assets/terra-4.png", alt: "유리잔 아래 놓인 포도와 라임" },
+                { src: "./assets/projects/terra-brew/01.png", alt: "유리잔 옆에 세운 라임 단면" },
+                { src: "./assets/projects/terra-brew/02.png", alt: "붉은 음료와 블루베리를 넣은 음료" },
+                { src: "./assets/projects/terra-brew/03.png", alt: "라임과 수박 조각" },
+                { src: "./assets/projects/terra-brew/04.png", alt: "유리잔 아래 놓인 포도와 라임" },
               ] },
             { type: "statement", text: "A little fizz, a slow finish." },
           ],
@@ -78,7 +78,7 @@ const portfolioContent = {
       fields: ["Branding"],
       services: ["Brand Identity", "Package Design"],
       cover: {
-        src: "./가상 프로젝트 이미지 2.png",
+        src: "./assets/projects/terra-brew/cover.png",
         alt: "노란 배경 앞에 과일과 함께 놓인 탄산음료 네 잔",
       },
       blocks: [
@@ -94,7 +94,7 @@ const portfolioContent = {
       fields: ["Branding"],
       services: ["브랜드 전략", "메뉴 디자인"],
       cover: {
-        src: "./assets/dangyeonhee/03-personality.png",
+        src: "./assets/projects/dangyeonhee/03-personality.png",
         alt: "카페 당연희 브랜드 카드와 테이크아웃 컵. 당은 덜고, 기쁨을 담다.",
       },
       story: {
@@ -108,7 +108,7 @@ const portfolioContent = {
             title: "주문 앞에서 망설이는 두 가지 이유",
             blocks: [
               { type: "text", text: "‘이 숫자는 한 잔 기준일까?’ ‘덜 달면 어떤 맛일까?’ 메뉴판을 보는 손님의 입장에서 두 질문을 가정했습니다. 당류를 비교할 기준과 맛을 짐작할 단서가 각각 어디에 필요한지 살펴봤습니다." },
-              { type: "image", ratio: "3:2", image: { src: "./assets/dangyeonhee/01-research.png", alt: "한 잔 기준인지, 어떤 맛인지 묻는 두 장의 메모" }, caption: "Fig. 02　당류 표기와 맛에 관한 질문" },
+              { type: "image", ratio: "3:2", image: { src: "./assets/projects/dangyeonhee/01-research.png", alt: "한 잔 기준인지, 어떤 맛인지 묻는 두 장의 메모" }, caption: "Fig. 02　당류 표기와 맛에 관한 질문" },
             ],
           },
           {
@@ -116,7 +116,7 @@ const portfolioContent = {
             title: "당신을 생각한 한 잔",
             blocks: [
               { type: "text", text: "카페 당연희의 첫인사를 ‘오늘은 어떤 기쁨을 담아드릴까요?’로 정했습니다. 손님이 좋아하는 맛부터 떠올릴 수 있도록 메뉴 이름 곁에는 향을 묘사하는 짧은 문장을 두었습니다." },
-              { type: "image", ratio: "3:2", image: { src: "./assets/dangyeonhee/02-concept.png", alt: "햇빛이 드는 나무 테이블에 놓인 라테와 ‘당신을 생각한 한 잔’ 카드" }, caption: "Fig. 03　테이블 위에서 만나는 브랜드 문장" },
+              { type: "image", ratio: "3:2", image: { src: "./assets/projects/dangyeonhee/02-concept.png", alt: "햇빛이 드는 나무 테이블에 놓인 라테와 ‘당신을 생각한 한 잔’ 카드" }, caption: "Fig. 03　테이블 위에서 만나는 브랜드 문장" },
             ],
           },
           {
@@ -124,7 +124,7 @@ const portfolioContent = {
             title: "맛을 고르고, 한 잔의 정보를 확인하기",
             blocks: [
               { type: "text", text: "메뉴판에서는 ‘부드러운 바닐라 향’과 ‘산뜻한 레몬 향’을 그림과 함께 비교합니다. 음료를 고른 다음에는 옆 카드에서 한 잔 기준 당류, 감미료, 원재료를 차례로 확인할 수 있도록 구성했습니다." },
-              { type: "image", ratio: "3:2", image: { src: "./assets/dangyeonhee/04-ordering.png", alt: "바닐라 라테와 레몬 티 메뉴판, 당류와 원재료 정보 카드 시안" }, caption: "Fig. 04　메뉴판과 음료별 안내 카드 시안 · 실제 수치 미기재" },
+              { type: "image", ratio: "3:2", image: { src: "./assets/projects/dangyeonhee/04-ordering.png", alt: "바닐라 라테와 레몬 티 메뉴판, 당류와 원재료 정보 카드 시안" }, caption: "Fig. 04　메뉴판과 음료별 안내 카드 시안 · 실제 수치 미기재" },
             ],
           },
         ],
@@ -138,7 +138,7 @@ const portfolioContent = {
       fields: ["Digital", "Editorial"],
       services: ["웹 디자인", "에디토리얼 디자인"],
       cover: {
-        src: "./가상 프로젝트 이미지 4.png",
+        src: "./assets/projects/verdant-archive/cover.png",
         alt: "햇빛이 들어오는 실내 선반 위의 작은 화분들",
       },
       blocks: [
@@ -155,7 +155,7 @@ const portfolioContent = {
       fields: ["Graphic"],
       services: ["캠페인 그래픽", "MD 디자인"],
       cover: {
-        src: "./가상 프로젝트 이미지 5.png",
+        src: "./assets/projects/pulse-run-club/cover.png",
         alt: "벽을 배경으로 달리는 사람을 담은 흑백 사진",
       },
       blocks: [
@@ -172,7 +172,7 @@ const portfolioContent = {
       fields: ["Editorial", "Graphic"],
       services: ["그래픽 디자인", "편집 디자인"],
       cover: {
-        src: "./가상 프로젝트 이미지 6.png",
+        src: "./assets/projects/memoire-bistro/cover.png",
         alt: "검은 커튼 앞 테이블에 놓인 와인 두 잔과 포도",
       },
       blocks: [
