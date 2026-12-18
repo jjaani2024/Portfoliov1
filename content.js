@@ -16,7 +16,7 @@ const portfolioContent = {
       interestImage: { src: "", alt: "" }, // 관심사 옆 이미지
     },
   },
-  featured: "featured-project", // 홈에서 크게 보여줄 프로젝트의 id를 그대로 입력
+  featured: "dangyeonhee", // 홈에서 크게 보여줄 프로젝트의 id를 그대로 입력
   // 새 작업은 프로젝트 항목 하나를 복사해 추가합니다. 나머지 작업은 이 배열 순서대로 표시됩니다.
   projects: [
     // fields는 1차 분야 목록이며 첫 항목이 대표 분야입니다. services는 카드와 소개에 표시할 세부 작업입니다.
