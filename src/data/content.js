@@ -61,6 +61,10 @@ const portfolioContent = {
               text: "멀리서 보면 네 잔은 하나의 노란 풍경처럼 보인다. 한 걸음 다가서면 붉은 과육과 초록 잎, 얇게 저민 레몬 껍질이 보인다. 각 잔의 색이 서로 다른 맛을 먼저 이야기하도록, 나란히 놓았을 때의 순서까지 바꿔 보았다." },
             { type: "text", text: "투명한 유리잔은 배경의 색을 그대로 받아들인다. 잔의 가장자리를 따라 맺힌 빛과 각진 얼음 사이를 지나며 굴절되는 색을 가까이에서 관찰했다." },
             { type: "image", span: 6, height: "short", caption: "Fig. 02　빛을 담는 유리" },
+          ],
+        }, {
+          id: "details", menu: "디테일", number: "02　/　DETAILS", title: "유리잔과 과일의 디테일",
+          blocks: [
             { type: "grid", split: "3:3", height: "short", caption: "Fig. 03–06　유리잔과 과일의 디테일",
               images: [
                 { src: "./assets/projects/terra-brew/01.png", alt: "유리잔 옆에 세운 라임 단면" },

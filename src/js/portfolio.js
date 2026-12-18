@@ -321,13 +321,13 @@ function details(project, origin) {
   const panel = element("aside", "detail-indicator");
   const menu = element("nav", "detail-section-menu");
   menu.setAttribute("aria-label", "프로젝트 목차");
-  for (const { id, title } of navigation) {
+  for (const { id, title } of navigation.slice(1)) {
     const sectionId = "detail-" + id;
     const entry = link("#" + sectionId, "", title);
     entry.dataset.sectionLink = sectionId;
     menu.append(entry);
   }
-  menu.firstElementChild.setAttribute("aria-current", "location");
+  if (sections.length < 2) console.warn("프로젝트 본문은 두 섹션 이상 필요합니다.", project.id);
   const returns = element("div", "detail-return");
   if (origin?.page === "home") {
     returns.append(routeLink(homePath, "text-link", arrow("←"), "홈으로 돌아가기"));
@@ -355,10 +355,10 @@ function updateIndicator() {
   const doc = document.documentElement;
   const scrollPadding = parseFloat(getComputedStyle(doc).scrollPaddingTop) || 0;
   const threshold = Math.max(window.innerHeight * .28, scrollPadding + 1);
-  let active = entries[0];
+  let active = null;
   for (const entry of entries) {
     const section = document.getElementById(entry.dataset.sectionLink);
-    if (section.getBoundingClientRect().top <= threshold) active = entry;
+    if (window.scrollY > 0 && section.getBoundingClientRect().top <= threshold) active = entry;
   }
   const maximumScroll = Math.max(0, doc.scrollHeight - window.innerHeight);
   if (window.scrollY > 0 && window.scrollY >= maximumScroll - 2) active = entries.at(-1);

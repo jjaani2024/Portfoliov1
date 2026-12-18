@@ -86,8 +86,8 @@ window.PortfolioMotifs = (() => {
       });
     }
 
-    const steps=links.map((_,i)=>i*(data.length-1)/Math.max(1,links.length-1));
-    if(data===coffee && links.length===4)steps.splice(0,4,0,2,3,4);
+    const steps=links.map((_,i)=>(i+1)*(data.length-1)/links.length);
+    if(data===coffee && links.length===3)steps.splice(0,3,2,3,4);
     links.forEach((link,i)=>{
       const copy=link.cloneNode(true);
       copy.removeAttribute("data-section-link");
@@ -105,14 +105,15 @@ window.PortfolioMotifs = (() => {
     }
     function sync(){
       const index=links.findIndex(a=>a.hasAttribute("aria-current"));
-      if(index<0||index===current)return;
-      if(current>=0&&menu.inert)flash(index);
+      if(index===current)return;
+      if(index<0)label.classList.remove("visible");
+      else if(menu.inert)flash(index);
       current=index;
-      menu.style.setProperty("--index",index);
+      menu.style.setProperty("--index",Math.max(0,index));
       menu.querySelectorAll("a").forEach((a,i)=>i===index?a.setAttribute("aria-current","location"):a.removeAttribute("aria-current"));
       options.active?.(index);
       cancelAnimationFrame(frame);
-      const from=value, to=steps[index], start=performance.now(), duration=options.speed?.() ?? 400;
+      const from=value, to=steps[index]??0, start=performance.now(), duration=options.speed?.() ?? 400;
       function tick(now){
         const t=Math.min(1,Math.max(0,(now-start)/duration));
         draw(from+(to-from)*t*t*(3-2*t));
