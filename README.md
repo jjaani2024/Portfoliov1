@@ -11,14 +11,14 @@
 ## GitHub Pages와 팀 공유 링크
 
 - 코드와 작업 문서는 공개 GitHub 저장소의 `main` 브랜치에서 관리합니다. [GitHub 저장소](https://github.com/jjaani2024/Portfoliov1)
-- 공유용 포트폴리오는 GitHub Pages가 `main`의 최상위 폴더(`/(root)`)에서 배포합니다. 기존 Sites 주소의 공개 접근은 종료했습니다. [포트폴리오 공유 링크](https://jjaani2024.github.io/Portfoliov1/)
+- Settings → Pages → Source는 **GitHub Actions**로 유지합니다. [배포 워크플로](.github/workflows/pages.yml)가 실행 파일, 이미지, 글꼴 등 필요한 파일만 선별해 게시합니다. 문서와 Playground는 [공유 사이트](https://jjaani2024.github.io/Portfoliov1/)에서 제외되지만 공개 저장소에서는 볼 수 있습니다. 기존 Sites 주소의 공개 접근은 종료했습니다.
 
 ### 수정한 내용을 공유 링크에 반영하기
 
 1. 파일을 수정하고 저장한 뒤 로컬 미리보기에서 확인합니다.
 2. 수정 사항을 커밋하고 GitHub의 `main`에 푸시합니다. 파일을 저장하거나 로컬에서 커밋하는 단계까지는 공유 화면에 반영되지 않습니다.
-3. GitHub Pages가 새 커밋을 자동으로 배포합니다. Actions의 `pages build and deployment` 작업이 성공하면 같은 공유 링크에 새 버전이 표시됩니다.
-4. 공유 링크에서 수정한 부분과 홈·Works·프로젝트 상세를 확인합니다. [GitHub Actions 배포 기록](https://github.com/jjaani2024/Portfoliov1/actions)
+3. `main`에 푸시하면 `Deploy portfolio to GitHub Pages`가 자동으로 실행됩니다. 같은 버전을 다시 배포할 때는 Actions에서 해당 워크플로와 `main`을 선택해 수동 실행합니다. 대상 커밋과 `build`·`deploy` 성공을 확인합니다.
+4. 공유 링크에서 수정한 부분과 홈·Works·프로젝트 상세를 확인합니다. 공유 주소에서 `SRS.md`와 `playground/motif/lab.js`가 404인지도 확인합니다. [GitHub Actions 배포 기록](https://github.com/jjaani2024/Portfoliov1/actions)
 
 ## 새 프로젝트 추가
 

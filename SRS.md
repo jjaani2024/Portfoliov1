@@ -173,13 +173,13 @@ Chrome에서 필터 복수 선택·해제, 필터가 적용된 목록으로 복�
 
 ## 10. 배포와 열람 권한
 
-2026-12-14 기준으로 GitHub Pages를 공개 포트폴리오의 단일 배포 주소로 사용한다. 배포 소스는 공개 GitHub 저장소의 `main` 브랜치와 최상위 폴더(`/(root)`)다. 기존 Sites는 소유자만 접근할 수 있다. [GitHub 저장소](https://github.com/jjaani2024/Portfoliov1) · [포트폴리오 공개 주소](https://jjaani2024.github.io/Portfoliov1/)
+GitHub Pages의 배포 소스는 **GitHub Actions**로 설정한다. [배포 워크플로](.github/workflows/pages.yml)는 `main`에서 실행되며 사이트 구동에 필요한 파일만 별도 폴더에 모아 게시한다. 문서와 Playground는 게시 대상에서 제외한다. [공개 저장소](https://github.com/jjaani2024/Portfoliov1)에서는 해당 원본을 볼 수 있다. 기존 Sites는 소유자만 접근할 수 있다. [포트폴리오 공개 주소](https://jjaani2024.github.io/Portfoliov1/)
 
 | 전제조건 | 행동 | 결과와 확인 |
 |---|---|---|
 | 로컬에서 파일을 수정했다. | 작업자가 수정 사항을 저장하거나 로컬에서 커밋한다. | 로컬 미리보기에서 수정 사항을 확인할 수 있다. 공유 주소의 배포 버전은 유지된다. |
-| 로컬에서 검토한 변경을 커밋했다. | 작업자가 GitHub의 `main`에 푸시한다. | GitHub Pages가 새 커밋을 자동으로 배포한다. Actions에서 `pages build and deployment` 작업과 대상 커밋을 확인한다. |
-| GitHub Pages 배포가 성공했다. | 방문자가 기존 GitHub Pages 주소를 연다. | 로그인 없이 최신 배포 버전을 본다. 배포 뒤 홈·Works·키노로그 상세 주소와 변경된 화면을 확인한다. |
+| 변경을 커밋했거나 같은 버전을 다시 배포한다. | `main`에 푸시하거나 Actions에서 `main`을 선택해 수동 실행한다. | `Deploy portfolio to GitHub Pages`의 대상 커밋과 `build`·`deploy` 성공을 확인한다. |
+| GitHub Pages 배포가 성공했다. | 방문자가 기존 GitHub Pages 주소를 연다. | 로그인 없이 최신 배포 버전을 본다. 배포 뒤 홈·Works·키노로그 상세 주소와 변경된 화면을 확인한다. 공유 주소의 `SRS.md`와 `playground/motif/lab.js`가 404를 반환하는지도 확인한다. |
 | GitHub Pages 배포가 실패했다. | 작업자가 Actions에서 실패한 단계를 확인하고 문제를 수정한 커밋을 `main`에 푸시한다. | 새 배포 결과를 확인한다. 실패한 커밋은 배포 완료로 기록하지 않는다. |
 | 이전 Sites 주소를 받은 방문자가 있다. | 방문자가 로그인하지 않은 상태에서 이전 주소를 연다. | 기존 Sites는 포트폴리오 화면을 공개하지 않는다. 새 GitHub Pages 주소를 공유한다. |
 
