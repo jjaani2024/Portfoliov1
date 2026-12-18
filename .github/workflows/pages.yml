@@ -27,7 +27,8 @@ jobs:
           site="$RUNNER_TEMP/site"
           mkdir "$site"
           files=(
-            index.html styles.css content.js site-shell.js portfolio.js motifs.js motifs.css
+            index.html src/css/{styles,motifs}.css src/data/content.js
+            src/js/{site-shell,portfolio,motifs}.js
             assets/kino-log-hover.jpg assets/terra-{1..4}.png
             assets/dangyeonhee/{01-research,02-concept,03-personality,04-ordering}.png
             design-system/components/{story.css,blocks.css,blocks.js,carousel.css,carousel.js}
@@ -46,7 +47,7 @@ jobs:
           from pathlib import Path
           import re, shutil, sys, unicodedata
 
-          content = Path("content.js").read_text(encoding="utf-8")
+          content = Path("src/data/content.js").read_text(encoding="utf-8")
           for name in re.findall(r'src:\s*"\./([^/"]+\.png)"', content):
               shutil.copyfile(unicodedata.normalize("NFC", name), Path(sys.argv[1]) / name)
           PY

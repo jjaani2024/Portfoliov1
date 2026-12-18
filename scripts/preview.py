@@ -7,15 +7,15 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
-ROOT = Path(__file__).resolve().parent
-SOURCE_FILES = ("index.html", "styles.css", "content.js", "site-shell.js", "portfolio.js", "motifs.js", "motifs.css")
+ROOT = Path(__file__).resolve().parent.parent
+SOURCE_FILES = ("index.html",)
 PLAYGROUND_PAGES = {"layout", "ratio", "type", "background", "responsive", "sample"}
 
 
 def playground_html(page):
     # 로컬 도구만 포트폴리오와 같은 HTML 틀에 별도 진입점을 사용한다.
     return re.sub(
-        r'<script defer src="\./portfolio\.js(?:\?[^"]*)?"></script>',
+        r'<script defer src="\./src/js/portfolio\.js(?:\?[^"]*)?"></script>',
         '<link rel="stylesheet" href="./playground/playground.css">\n'
         '  <script type="module" src="./playground/index.js"></script>',
         page, count=1,
@@ -28,7 +28,7 @@ RELOAD_ENDPOINT = "/__preview_revision"
 def revision():
     versions = []
     files = list(SOURCE_FILES)
-    for folder in ("design-system", "playground"):
+    for folder in ("src", "design-system", "playground"):
         files.extend(sorted(str(p.relative_to(ROOT)) for p in (ROOT / folder).rglob("*")
                             if p.suffix in {".css", ".js"}))
     for name in files:

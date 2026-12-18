@@ -6,7 +6,7 @@
 
 ## 자동 새로고침 미리보기
 
-프로젝트 폴더에서 `python3 preview.py`를 실행하고 [로컬 미리보기](http://127.0.0.1:4173/)를 엽니다. Codex에서 `styles.css`를 수정해 저장하면 미리보기가 자동으로 새로고침됩니다. `index.html`, `content.js`, `portfolio.js`도 같은 방식으로 반영됩니다. 대표 이미지에서 상세로 이어지는 전환은 화면 전환을 지원하는 브라우저에서 확인할 수 있습니다.
+프로젝트 폴더에서 `python3 scripts/preview.py`를 실행하고 [로컬 미리보기](http://127.0.0.1:4173/)를 엽니다. Codex에서 `src/css/styles.css`를 수정해 저장하면 미리보기가 자동으로 새로고침됩니다. `index.html`, `content.js`, `src/js/portfolio.js`도 같은 방식으로 반영됩니다. 대표 이미지에서 상세로 이어지는 전환은 화면 전환을 지원하는 브라우저에서 확인할 수 있습니다.
 
 ## GitHub Pages와 팀 공유 링크
 
@@ -23,7 +23,7 @@
 ## 새 프로젝트 추가
 
 1. 이미지 파일을 프로젝트 폴더의 `assets` 안에 넣습니다.
-2. [content.js](./content.js)의 `projects`에 기존 프로젝트를 복제하고 제목, 소개, 역할, 기간을 채웁니다. 각 작업에 서로 다른 `id`를 정하세요.
+2. [content.js](./src/data/content.js)의 `projects`에 기존 프로젝트를 복제하고 제목, 소개, 역할, 기간을 채웁니다. 각 작업에 서로 다른 `id`를 정하세요.
 3. `cover`의 `src`에 `./assets/my-project.jpg`처럼 경로를 쓰고, `alt`에 이미지에 무엇이 보이는지 적습니다.
 4. 아래 예시에서 필요한 배치만 골라 `blocks`에 순서대로 넣습니다. 홈과 상세는 이 정보를 함께 사용합니다.
 
