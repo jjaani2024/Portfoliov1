@@ -354,7 +354,8 @@ function updateIndicator() {
   if (!entries.length) return;
   const doc = document.documentElement;
   const scrollPadding = parseFloat(getComputedStyle(doc).scrollPaddingTop) || 0;
-  const threshold = Math.max(window.innerHeight * .28, scrollPadding + 1);
+  const marker = document.querySelector("#bean button")?.getBoundingClientRect();
+  const threshold = marker ? marker.top + marker.height / 2 : window.innerHeight / 2;
   let active = null;
   for (const entry of entries) {
     const section = document.getElementById(entry.dataset.sectionLink);
@@ -548,11 +549,20 @@ document.addEventListener("click", event => {
     if (!panel.hidden && !panel.contains(event.target)) setWorkFiltersOpen(false);
   }
 
+  if (event.target.closest(".back-to-top") && !event.defaultPrevented && event.button === 0 &&
+      !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+    event.preventDefault();
+    history.replaceState(history.state, "", location.pathname + location.search);
+    detailAnchor = "";
+    document.getElementById("top").scrollIntoView();
+    return;
+  }
+
   const sectionLink = event.target.closest("[data-section-link]");
   if (sectionLink && !event.defaultPrevented && event.button === 0 &&
       !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
     event.preventDefault();
-    if (location.hash !== sectionLink.hash) history.pushState(history.state, "", sectionLink.hash);
+    if (location.hash !== sectionLink.hash) history.replaceState(history.state, "", sectionLink.hash);
     scrollToHash();
     updateIndicatorFromHash();
     return;
