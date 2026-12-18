@@ -1,46 +1,53 @@
-# 포트폴리오 웹사이트
+# Hong Jian — Portfolio
 
-`index.html`을 브라우저에서 열면 홈을 볼 수 있습니다. 대표 이미지나 **프로젝트 보기**를 누르면 상세가 열립니다.
+BX 디자이너 홍지안의 작업과 디자인 과정을 소개하는 반응형 포트폴리오입니다. 관심 있는 분야에서 작업을 찾고, 상세 목차를 따라 디자인 과정을 읽은 뒤 메일로 문의할 수 있습니다.
 
-상세 목차 버튼은 모든 화면 폭에서 오른쪽 중앙에 고정됩니다. 푸터에는 진입 경로에 따라 홈 또는 선택 분야로 돌아가는 링크가 표시됩니다. 필터 없는 Works에서 열면 **전체 작업 목록으로 돌아가기**, 그 외에는 **전체 작업 보기**로 전체 목록을 열 수 있습니다. [경로별 확인 기준](docs/SRS.md#7-프로젝트-상세--목차와-목록-이동)
+[사이트 방문](https://jjaani2024.github.io/Portfoliov1/) · [과제 제출 버전 v1.0.0](https://github.com/jjaani2024/Portfoliov1/tree/v1.0.0) · [변경 이력](https://github.com/jjaani2024/Portfoliov1/commits/main/)
 
-## 자동 새로고침 미리보기
+| 데스크톱 · 1280px | 모바일 · 390px |
+|---|---|
+| ![카페 당연희를 대표 작업으로 보여주는 데스크톱 홈](docs/images/home-1280.jpg) | ![한 열로 정렬한 모바일 홈](docs/images/home-390.jpg) |
 
-프로젝트 폴더에서 `python3 scripts/preview.py`를 실행하고 [로컬 미리보기](http://127.0.0.1:4173/)를 엽니다. Codex에서 `src/css/styles.css`를 수정해 저장하면 미리보기가 자동으로 새로고침됩니다. `index.html`, `content.js`, `src/js/portfolio.js`도 같은 방식으로 반영됩니다. 대표 이미지에서 상세로 이어지는 전환은 화면 전환을 지원하는 브라우저에서 확인할 수 있습니다.
+현재 작업 6건은 기능 시연을 위한 예시 콘텐츠를 포함합니다.
 
-## GitHub Pages와 팀 공유 링크
+## 주요 기능
 
-- 코드와 작업 문서는 공개 GitHub 저장소의 `main` 브랜치에서 관리합니다. [GitHub 저장소](https://github.com/jjaani2024/Portfoliov1)
-- Settings → Pages → Source는 **GitHub Actions**로 유지합니다. [배포 워크플로](.github/workflows/pages.yml)가 실행 파일, 이미지, 글꼴 등 필요한 파일만 선별해 게시합니다. 문서와 Playground는 [공유 사이트](https://jjaani2024.github.io/Portfoliov1/)에서 제외되지만 공개 저장소에서는 볼 수 있습니다. 기존 Sites 주소의 공개 접근은 종료했습니다.
+| 화면 | 할 수 있는 일 |
+|---|---|
+| 홈 | 직접 지정한 대표 작업과 다른 작업 최대 4개를 확인합니다. PC에서는 보조 이미지가 있는 카드에 마우스를 올려 미리 봅니다. |
+| Works | Branding, Digital, Graphic, Editorial 중 여러 분야를 선택합니다. 선택한 분야 중 하나라도 해당하는 작업이 표시됩니다. |
+| 상세 | 오른쪽 중앙의 목차에서 구간을 이동합니다. 푸터에서 보던 목록이나 홈으로 돌아갈 수 있습니다. |
+| 모티프 | 상세를 끝까지 읽으면 해당 작업의 모티프가 현재 탭에 모입니다. 푸터에서 패턴을 섞을 수 있습니다. |
+| 문의 | 문의 내용과 답장받을 주소를 입력해 기본 메일 앱에서 초안을 엽니다. 발송은 메일 앱에서 진행합니다. |
 
-### 수정한 내용을 공유 링크에 반영하기
+## 직접 수정하기
 
-1. 파일을 수정하고 저장한 뒤 로컬 미리보기에서 확인합니다.
-2. 수정 사항을 커밋하고 GitHub의 `main`에 푸시합니다. 파일을 저장하거나 로컬에서 커밋하는 단계까지는 공유 화면에 반영되지 않습니다.
-3. `main`에 푸시하면 `Deploy portfolio to GitHub Pages`가 자동으로 실행됩니다. 같은 버전을 다시 배포할 때는 Actions에서 해당 워크플로와 `main`을 선택해 수동 실행합니다. 대상 커밋과 `build`·`deploy` 성공을 확인합니다.
-4. 공유 링크에서 수정한 부분과 홈·Works·프로젝트 상세를 확인합니다. 공유 주소에서 `docs/SRS.md`와 `playground/motif/lab.js`가 404인지도 확인합니다. [GitHub Actions 배포 기록](https://github.com/jjaani2024/Portfoliov1/actions)
+1. 프로젝트 최상위 폴더에서 `python3 scripts/preview.py`를 실행합니다.
+2. [로컬 홈](http://127.0.0.1:4173/)을 열고 [콘텐츠 파일](src/data/content.js)을 수정합니다. 저장하면 화면이 새로고침됩니다.
+3. [Works](http://127.0.0.1:4173/?page=works)와 상세 화면을 확인합니다. 터미널에서 `Ctrl+C`를 누르면 서버가 종료됩니다.
 
-## 새 프로젝트 추가
+**[콘텐츠 등록 가이드](docs/CONTENT.md)** · 소개 문구, 대표작, 이미지, 프로젝트 순서와 상세 목차 변경
 
-1. 이미지 파일을 프로젝트 폴더의 `assets` 안에 넣습니다.
-2. [content.js](./src/data/content.js)의 `projects`에 기존 프로젝트를 복제하고 제목, 소개, 역할, 기간을 채웁니다. 각 작업에 서로 다른 `id`를 정하세요.
-3. `cover`의 `src`에 `./assets/my-project.jpg`처럼 경로를 쓰고, `alt`에 이미지에 무엇이 보이는지 적습니다.
-4. 아래 예시에서 필요한 배치만 골라 `blocks`에 순서대로 넣습니다. 홈과 상세는 이 정보를 함께 사용합니다.
+**[배포 및 복구 가이드](docs/DEPLOYMENT.md)** · 공개 파일 선택, 배포 확인, 이전 버전 복구
 
-| 원하는 배치 | `blocks`에 넣는 예시 |
-| --- | --- |
-| 이미지 한 장 크게 | `{ layout: "이미지 한 장", image: { src: "./assets/a.jpg", alt: "이미지 설명" } }` |
-| 대표 이미지를 상세에도 크게 | `{ layout: "이미지 한 장", cover: true }` |
-| 이미지 두 장 | `{ layout: "이미지 두 장", images: [{ src: "./assets/a.jpg", alt: "첫 번째 설명" }, { src: "./assets/b.jpg", alt: "두 번째 설명" }] }` |
-| 이미지와 설명 | `{ layout: "이미지와 설명", image: { src: "./assets/a.jpg", alt: "이미지 설명" }, heading: "접근", text: "이 디자인을 선택한 이유" }` |
-| 텍스트만 | `{ heading: "결과", text: "공개할 수 있는 작업 결과" }` |
+## 기술과 폴더 구조
 
-`featured` 값에 홈에서 크게 보여줄 프로젝트의 `id`를 적습니다. 나머지는 파일에 적힌 순서대로 홈의 **다른 프로젝트**에 표시됩니다. 이름, 소개, 이메일은 같은 파일 상단의 `owner`에서 수정합니다.
+HTML, CSS, JavaScript로 화면을 구성합니다. Python은 로컬 미리보기에 사용하며 GitHub Actions가 운영 파일만 골라 GitHub Pages에 배포합니다.
 
+| 위치 | 역할 |
+|---|---|
+| [index.html](index.html) | 모든 화면의 시작점 |
+| [src/data](src/data/) · [src/js](src/js/) · [src/css](src/css/) | 콘텐츠, 동작, 화면 스타일 |
+| [assets/projects](assets/projects/) | 프로젝트별 대표 이미지와 상세 이미지 |
+| [design-system](design-system/) | 공통 스타일, 컴포넌트, 웹폰트와 라이선스 |
+| [docs](docs/) | 기획·설계 문서와 사용 가이드, 화면 캡처 |
+| [playground](playground/) · [scripts](scripts/) | 로컬 디자인 실험 도구와 미리보기 서버 |
+| [.github/workflows](.github/workflows/) | 자동 배포 설정 |
 
-### 콘텐츠 등록 지침
+[기획서](docs/PRD.md) · [기능명세서](docs/SRS.md) · [디자인 가이드](docs/DESIGN.md) · [AI 협업 규칙](AGENTS.md)
 
-- **분야**는 프로젝트의 `field`에 적으세요. 앞의 최대 2개가 작업 카드의 캡션과 Works 필터에 표시됩니다. 전체 분야는 프로젝트 상세의 제목 아래에서 볼 수 있습니다.
-- 예를 들어 `field: ["BX", "패키지 디자인", "그래픽 디자인"],`이면 앞의 두 태그가 이 프로젝트를 분류하고, 상세에는 세 분야가 모두 표시됩니다. 같은 분야 이름은 같은 표기를 사용하세요.
-- 상세 정보는 `period`(Timeline), `role`(Role), `tools`(Tools), `collaborators`(Collaborators)에 입력하세요. 비워둔 항목에는 `[내용 필요]`가 표시됩니다.
-- Works의 **필터**에서 분야를 고르면 선택한 분야가 버튼 옆에 표시됩니다. 창을 닫아도 선택은 유지됩니다. 분야 옆 **×**로 해당 분야를 해제하고, 창 안의 **전체 해제**로 **All**을 선택할 수 있습니다.
+## 버전과 다음 작업
+
+**v1.0.0**은 분야 필터, 상세 목차, 모티프 수집, 메일 앱 연동을 구현한 과제 제출 버전입니다. 이 태그에서는 미리보기 명령이 `python3 preview.py`입니다.
+
+향후 실제 작업 콘텐츠를 등록하고, 목록으로 돌아올 때 이전 카드로 키보드 초점을 복원하는 기능과 CMS 기반 편집을 검토합니다.
