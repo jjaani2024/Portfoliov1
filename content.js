@@ -3,8 +3,8 @@ const portfolioContent = {
   workFields: ["Branding", "Digital", "Graphic", "Editorial"],
   owner: {
     name: "Hong Jian", // 헤더 왼쪽과 브라우저 탭에 표시할 이름
-    headline: "안녕하세요. BX 디자이너 홍지안입니다.",// 홈에서 가장 크게 보이는 소개 문장
-    introduction: "브랜드가 지닌 Why(본질)와 타깃의 Who(맥락)를 연결해, 전략적 사고와 감각적인 비주얼 연출로 기억에 남는 브랜드 경험을 만듭니다", // 제목 아래에 보이는 짧은 자기소개
+    headline: "명확한 논리 위에 작은 즐거움을 설계합니다.",// 홈에서 가장 크게 보이는 소개 문장
+    introduction: "안녕하세요. BX 디자이너 홍지안입니다. 브랜드의 복잡한 이야기를 정리하고, 오래 기억할 수 있는 시각적 경험으로 만듭니다.", // 제목 아래에 보이는 짧은 자기소개
     email: "bonahong23@gmail.com", // 기존 사이트에 표시된 메일 주소
     instagram: "", // 공개 프로필 전체 주소. 예시 "https://www.instagram.com/내계정/"
     discord: "", // 공개 프로필 또는 초대 링크 전체 주소
