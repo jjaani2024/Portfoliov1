@@ -91,13 +91,13 @@ function featuredProject(project) {
   return element("section", "featured", element("p", "label", "대표 작업"), entry);
 }
 
-function projectCard(project, { overlayBadges = false, hoverPreview = false } = {}) {
+function projectCard(project, { overlayBadges = false } = {}) {
   const message = project.cover?.src ? "이미지를 불러오지 못했어요." : "등록된 대표 이미지가 없어요.";
   const placeholder = element("span", "media-label project-image-fallback",
     element("span", "", message),
     element("span", "text-link", "프로젝트 상세 보기", arrow("→")));
   const preview = picture(project.cover, "대표 이미지", "media--card", { placeholder });
-  if (hoverPreview) addHoverPreview(preview, project.hoverCover);
+  addHoverPreview(preview, project.hoverCover);
   const title = element("h3", "", project.title);
   const card = element("article", "project-card",
     projectLink(project, "project-card-link", preview, preview, title),
@@ -210,7 +210,7 @@ function works({ fields: selectedFields, badgeLayout }) {
   const heading = element("header", "works-heading", element("h1", "", "Works"), controls, panel);
   const page = element("section", "inner-page works-page", heading);
   if (results.length) {
-    page.append(element("div", "project-grid works-grid", ...results.map(project => projectCard(project, { overlayBadges: badgeLayout === "overlay", hoverPreview: true }))));
+    page.append(element("div", "project-grid works-grid", ...results.map(project => projectCard(project, { overlayBadges: badgeLayout === "overlay" }))));
   } else {
     const noMatches = projects.length > 0 && selectedFields.length > 0;
     const message = noMatches
