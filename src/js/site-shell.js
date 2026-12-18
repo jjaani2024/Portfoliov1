@@ -12,6 +12,19 @@
     document.querySelector(".site-nav").append(DesignUI.element("p", "site-updated", "Updated. " + owner.updated));
   }
 
+  const social = document.createElement("div");
+  social.className = "footer-social";
+  for (const name of ["Instagram", "Discord"]) {
+    const url = owner[name.toLowerCase()]?.trim();
+    if (!url?.startsWith("https://")) continue;
+    const link = document.createElement("a");
+    link.href = url;
+    link.lang = "en";
+    link.textContent = name + " ↗";
+    social.append(link);
+  }
+  if (social.childElementCount) document.querySelector(".site-footer")?.append(social);
+
   const dialog = document.querySelector(".contact-dialog");
   const contactStatus = dialog.querySelector(".contact-status");
   const contactAddress = dialog.querySelector("#email");

@@ -670,3 +670,4 @@ main:focus, main h1[tabindex="-1"]:focus { outline:none; }
     max-width:12rem;
   }
 }
+.footer-social { order: 2; flex-basis: 100%; display: flex; justify-content: flex-end; gap: var(--space-3); }
