@@ -118,8 +118,10 @@ window.PortfolioMotifs = (() => {
         const t=Math.min(1,Math.max(0,(now-start)/duration));
         draw(from+(to-from)*t*t*(3-2*t));
         if(t<1)frame=requestAnimationFrame(tick);
+        else options.settled?.(index);
       }
-      if(motion.matches)draw(to);else frame=requestAnimationFrame(tick);
+      if(motion.matches){draw(to);options.settled?.(index)}
+      else frame=requestAnimationFrame(tick);
     }
     const observer=new MutationObserver(sync);
     links.forEach(a=>observer.observe(a,{attributes:true,attributeFilter:["aria-current"]}));
@@ -210,7 +212,7 @@ window.PortfolioMotifs = (() => {
       $(".detail-footer-works").hidden=true;
       footer.prepend(returns);
     }
-    const dialView=project?dial(graphic(project.id),[...document.querySelectorAll("[data-section-link]")]):null;
+
     footer.insertAdjacentHTML("beforeend",`<div id="strip"><div class="paper"></div><button disabled>↝　셔플</button></div>`);
     const strip=$("#strip"),paper=strip.querySelector(".paper"),shuffle=strip.querySelector("button");
     let flight;
@@ -243,13 +245,35 @@ window.PortfolioMotifs = (() => {
       });
       return paper.children[slots.lastIndexOf(n-1)];
     }
-    function collect(){
-      if(!strip.isConnected||!project||visited.has(project.id))return;
+    const links=[...document.querySelectorAll("[data-section-link]")];
+    const last=links.at(-1);
+    const section=last && document.getElementById(last.dataset.sectionLink);
+    let complete=false, pending;
+    function ready(){
+      if(!complete || !strip.isConnected || document.hidden || visited.has(project.id) ||
+          !last?.hasAttribute("aria-current") || !section || section.getBoundingClientRect().bottom>innerHeight)return false;
       const rect=paper.getBoundingClientRect();
-      if(rect.top+rect.height/2>innerHeight||rect.bottom<0)return;
+      return rect.height>0 && Math.min(innerHeight,rect.bottom)-Math.max(0,rect.top)>=rect.height/2;
+    }
+    // 마지막 모핑이 끝난 뒤 세 조건이 연속으로 유지될 때만 수집한다.
+    function check(){
+      if(!ready()){
+        clearTimeout(pending);
+        pending=undefined;
+      }else if(pending===undefined){
+        pending=setTimeout(collect,600);
+      }
+    }
+    const dialView=project?dial(graphic(project.id),links,{
+      active(){complete=false;check()},
+      settled(index){complete=index>=0 && index===links.length-1;check()}
+    }):null;
+    function collect(){
+      pending=undefined;
+      if(!ready())return;
       visited.add(project.id);collection.push(project.id);
       try{sessionStorage.setItem(key,JSON.stringify(collection))}catch{}
-      dialView.finish();dialView.outline(true);
+      dialView.outline(true);
       const svg=$("#bean svg"), pos=svg.getBoundingClientRect();
       const beanTile=pattern();
       if(motion.matches)return;
@@ -268,9 +292,17 @@ window.PortfolioMotifs = (() => {
     pattern();
     const resize=new ResizeObserver(pattern);
     resize.observe(paper);
-    const visibility=new IntersectionObserver(collect,{threshold:.5});
-    if(project)visibility.observe(paper);
+    const visibility=new IntersectionObserver(check,{threshold:.5});
+    const listeners=new AbortController();
+    if(project && !visited.has(project.id)){
+      visibility.observe(paper);
+      const config={passive:true,signal:listeners.signal};
+      window.addEventListener("scroll",check,config);
+      window.addEventListener("resize",check,config);
+      document.addEventListener("visibilitychange",check,config);
+    }
     return ()=>{
+      clearTimeout(pending);listeners.abort();
       resize.disconnect();visibility.disconnect();flight?.cancel();
       strip.remove();returns?.remove();dialView?.dispose();
     };
